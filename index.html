@@ -248,6 +248,21 @@ section{position:relative}
 /* pareja */
 .pareja{position:absolute;left:50%;bottom:9%;height:min(62%,560px);aspect-ratio:3/4;transform:translateX(-50%);z-index:7;display:grid;place-items:end center}
 .pareja svg,.pareja img,.pareja video{height:100%;width:auto;max-width:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.pareja.con-imagen{aspect-ratio:880/1033;height:min(66%,600px)}
+.pareja .cuerpo-baile{position:absolute;inset:0;transform-origin:62% 100%}
+.pareja .cuerpo-baile img{position:absolute;inset:0;height:100%;width:100%;max-width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 0 18px rgba(242,106,27,.35)) drop-shadow(0 20px 30px rgba(0,0,0,.7))}
+.pareja .sombra-piso{position:absolute;left:12%;right:6%;bottom:-2%;height:9%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%);animation:sombraPiso 1.333s ease-in-out infinite}
+/* Vaivén de cadera: se inclina de lado a lado pivotando en los pies, como el paso básico */
+.pareja.anim-salsa .cuerpo-baile,.pareja.anim-suave .cuerpo-baile{animation:vaivenSalsa 1.333s ease-in-out infinite}
+.pareja.anim-salsa .cuerpo-baile img{animation:brilloRitmo .667s ease-in-out infinite}
+/* Rebote en cada tiempo (lo dispara el ritmo del reproductor) */
+.pareja .cuerpo-baile.golpe img{animation:rebote .28s ease-out,brilloRitmo .667s ease-in-out infinite}
+.pareja .cuerpo-baile.golpe-fuerte img{animation:reboteFuerte .36s ease-out,brilloRitmo .667s ease-in-out infinite}
+@keyframes vaivenSalsa{0%,100%{transform:rotate(-2.2deg) translateX(-1%)}50%{transform:rotate(2.2deg) translateX(1%)}}
+@keyframes rebote{0%{transform:translateY(0)}35%{transform:translateY(-1.6%) scaleY(1.01)}100%{transform:translateY(0)}}
+@keyframes reboteFuerte{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-3%) scale(1.025)}100%{transform:translateY(0) scale(1)}}
+@keyframes brilloRitmo{0%,100%{filter:drop-shadow(0 0 14px rgba(242,106,27,.3)) drop-shadow(0 20px 30px rgba(0,0,0,.7))}50%{filter:drop-shadow(0 0 28px rgba(255,201,60,.55)) drop-shadow(0 20px 30px rgba(0,0,0,.7))}}
+@keyframes sombraPiso{0%,100%{transform:scaleX(1) translateX(-2%);opacity:.9}50%{transform:scaleX(.92) translateX(2%);opacity:.7}}
 .pareja .baile{animation:vaiven 1.333s ease-in-out infinite;transform-origin:50% 100%}
 .pareja .ella{animation:giro 5.333s ease-in-out infinite;transform-origin:56% 100%;transform-box:fill-box}
 .pareja .falda{animation:falda .667s ease-in-out infinite alternate;transform-origin:50% 0;transform-box:fill-box}
@@ -295,6 +310,7 @@ section{position:relative}
   .mesa-pub{width:clamp(96px,30vw,140px)}
   .mesas.izq .mesa-pub:nth-child(2),.mesas.der .mesa-pub:nth-child(2){display:none}
   .pareja{height:min(44%,400px);bottom:30%}
+  .pareja.con-imagen{height:min(46%,420px)}
   .hero-txt{padding:60px 16px 138px;background:linear-gradient(180deg,transparent 0%,rgba(7,3,3,.8) 30%,rgba(7,3,3,.96) 100%)}
   .hero-txt p{display:none}
   .hero-txt .kicker{font-size:.66rem;letter-spacing:.16em;margin-bottom:8px}
@@ -1285,7 +1301,9 @@ const CONFIG = {
   // Ejemplo: { titulo: 'Salsa del barrio', artista: 'Autor', src: 'audio/salsa-del-barrio.mp3' }
   musicaMP3: [],
   // Pareja del hero: deja vacío para usar la ilustración animada. Acepta video (webm/mp4 con fondo transparente u oscuro) o imagen (png/gif/webp).
-  hero: { parejaVideo: '', parejaImagen: '' },
+  // parejaAnimacion: 'salsa' (vaivén + rebote al ritmo), 'suave' (solo vaivén) o '' (quieta).
+  // parejaVideo acepta WebM con transparencia; si se usa, reemplaza a la imagen.
+  hero: { parejaVideo: '', parejaImagen: 'img/pareja.webp', parejaAnimacion: 'salsa' },
   // Reels de Instagram que se muestran en "Así se vive una clase" (código que aparece en instagram.com/reel/<código>/)
   // Videos de la sección "Así se vive una clase". Sube los MP4 (vertical 9:16, idealmente < 15 MB) a la carpeta video/.
   // poster = imagen que se ve antes de reproducir. Si el MP4 aún no existe, se muestra el reel de Instagram como respaldo.
@@ -1578,19 +1596,30 @@ function initEscena(){
   $$('i', eq).forEach((b, i) => { b.style.animationDelay = (-(i * 0.13) % 1.1) + 's'; b.style.animationDuration = (0.7 + (i % 5) * 0.12) + 's'; });
   const piso = $('#piso'); piso.innerHTML = '<i></i>'.repeat(16 * 6); const tiles = $$('i', piso);
   const pulso = $('.hero .pulso'), hero = $('.hero');
+  // Rebote de la pareja en cada tiempo; más marcado en el 1 y el 5 de la salsa
+  let golpes = 0;
+  function golpePareja(){
+    const c = $('#pareja.anim-salsa .cuerpo-baile'); if (!c || reduce) return;
+    const fuerte = golpes++ % 4 === 0;
+    c.classList.remove('golpe', 'golpe-fuerte'); void c.offsetWidth; c.classList.add(fuerte ? 'golpe-fuerte' : 'golpe');
+  }
+  window.golpePareja = golpePareja;
   const cls = ['on','on2','on3'];
   function latido(fuerte){
     if (reduce) return;
     for (let k = 0; k < 5; k++){ const t = tiles[Math.random() * tiles.length | 0]; const c = cls[Math.random() * 3 | 0]; t.classList.add(c); setTimeout(() => t.classList.remove(c), 260); }
     if (fuerte){ hero.style.setProperty('--beat', 1); setTimeout(() => hero.style.setProperty('--beat', 0), 140); }
   }
-  Groove.onBeat((p) => latido(p));
+  Groove.onBeat((p, n) => { latido(p); if (p) golpePareja(n); });
   // Sin música: la pista igual se ilumina a ritmo de salsa
-  setInterval(() => { if (!Groove.activo && !document.hidden) latido(Math.random() < .5); }, 330);
+  let tSil = 0; setInterval(() => { if (!Groove.activo && !document.hidden){ latido(Math.random() < .5); if (tSil++ % 2 === 0) golpePareja(); } }, 330);
   // Pareja personalizada
   const pj = $('#pareja');
   if (CONFIG.hero.parejaVideo){ pj.innerHTML = `<video src="${esc(CONFIG.hero.parejaVideo)}" autoplay muted loop playsinline aria-hidden="true"></video>`; }
-  else if (CONFIG.hero.parejaImagen){ pj.innerHTML = `<img src="${esc(CONFIG.hero.parejaImagen)}" alt="Pareja bailando salsa">`; }
+  else if (CONFIG.hero.parejaImagen){
+    pj.classList.add('con-imagen', 'anim-' + (CONFIG.hero.parejaAnimacion || 'quieta'));
+    pj.innerHTML = `<span class="sombra-piso" aria-hidden="true"></span><div class="cuerpo-baile"><img src="${esc(CONFIG.hero.parejaImagen)}" alt="Pareja bailando salsa, del logo de Rubén Santos" width="880" height="1033"></div>`;
+  }
   // Cinta
   const palabras = ['Salsa en línea','Bachata','Salsa cubana','Técnica','Estilo','Conexión','Viernes en Havana Salsa','Miércoles gratis en El Coyote','A domicilio','Online'];
   const html = palabras.map(p => `<span>${p}</span>`).join('');
