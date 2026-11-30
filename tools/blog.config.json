@@ -1,0 +1,100 @@
+{
+  "site": "https://soyleomunoz.github.io/rubensantosclass",
+  "nombre": "Rubén Santos · Profesor de salsa y bachata",
+  "lang": "es-CL",
+  "favicon": "favicon.png",
+  "firma": "Rubén Santos",
+  "autor": {
+    "@type": "Person",
+    "name": "Rubén Santos",
+    "url": "https://soyleomunoz.github.io/rubensantosclass/"
+  },
+  "ancla_blog": "#blog",
+  "logo_html": "Rubén&nbsp;<span style=\"color:#f26a1b\">Santos</span>",
+  "nav": [
+    [
+      "Clases",
+      "#clases"
+    ],
+    [
+      "Locales",
+      "#locales"
+    ],
+    [
+      "Eventos",
+      "#eventos"
+    ],
+    [
+      "Blog",
+      "#blog"
+    ],
+    [
+      "Contacto",
+      "#contacto"
+    ]
+  ],
+  "cta": {
+    "titulo": "¿Te dieron ganas de bailar?",
+    "texto": "La teoría está buena, pero en la pista se aprende de verdad. Reserva tu clase de salsa o bachata con Rubén en Santiago: en Havana Salsa, en El Coyote, a domicilio u online.",
+    "boton": "Reservar mi clase",
+    "url": "https://soyleomunoz.github.io/rubensantosclass/#contacto",
+    "boton_corto": "Reservar"
+  },
+  "creditos_html": "Hecho con 💛 en Santiago, Chile · Desarrollado por <a href=\"https://gestixpro.cl/\">GestixPro</a>",
+  "fuentes_html": "<style id=\"local-fonts\">\n/* Tipografías alojadas en el sitio (Fontsource, licencia OFL) */\n@font-face{font-family:\"Anton\";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/anton-latin-400-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Permanent Marker\";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/permanent-marker-latin-400-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Montserrat\";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/montserrat-latin-400-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Montserrat\";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/montserrat-latin-400-italic.woff2) format(\"woff2\")}\n@font-face{font-family:\"Montserrat\";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/montserrat-latin-500-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Montserrat\";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/montserrat-latin-600-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Montserrat\";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/montserrat-latin-700-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Montserrat\";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/montserrat-latin-800-normal.woff2) format(\"woff2\")}\n</style>",
+  "tema": {
+    "fondo": "#0b0605",
+    "fondo2": "#1a0907",
+    "texto": "#f1e3d3",
+    "suave": "#c7ae99",
+    "acento": "#f26a1b",
+    "acento2": "#ffc93c",
+    "borde": "rgba(255,201,60,0.16)",
+    "titulos": "#fff3df",
+    "boton_texto": "#1a0805",
+    "fuente_titulos": "'Anton',Impact,sans-serif",
+    "fuente_texto": "'Montserrat',sans-serif",
+    "h1_min": "1.9rem",
+    "h1_max": "2.8rem"
+  },
+  "og_estilo": "portada",
+  "og_home": {
+    "imagen": "img/logo-full.png",
+    "kicker": "Profesor de salsa y bachata · Santiago",
+    "titulo": "Clases de salsa y bachata con Rubén Santos",
+    "estilo": "lateral",
+    "fondo": "radial-gradient(circle at 78% 55%,#f9a01b 0,#f26a1b 18%,#d7261e 30%,#3a0d0a 52%,#0b0605 75%)"
+  },
+  "og_pie": "Havana Salsa · El Coyote · A domicilio · Online",
+  "fuente": {
+    "literal": "ARTICLES",
+    "formato": "html",
+    "campos": {
+      "slug": "slug",
+      "titulo": "title",
+      "resumen": "resumen",
+      "categoria": "cat",
+      "fecha": "fecha",
+      "lectura": "lectura",
+      "portada": "cover",
+      "cuerpo": "html",
+      "portada_alt": ""
+    }
+  },
+  "llms": {
+    "resumen": "Rubén Santos es profesor de salsa y bachata en Santiago de Chile. Enseña salsa en línea, salsa cubana (casino) y bachata con foco en técnica, estilo y conexión. Hace clases grupales en Havana Salsa (Dominica 142, Barrio Bellavista, Recoleta) los viernes y en El Coyote (Av. Pajaritos 2680, Maipú), además de clases presenciales a domicilio dentro de Santiago, clases online y particulares.",
+    "datos": [
+      "Ubicación: Santiago, Chile (clases presenciales solo en Santiago)",
+      "Contacto: Instagram https://www.instagram.com/rubensantosclass/",
+      "Estilos: salsa en línea, salsa cubana (casino), bachata"
+    ],
+    "paginas": [
+      [
+        "Inicio",
+        "",
+        "clases, locales, reels de clases, próximos eventos, blog, preguntas frecuentes y contacto"
+      ]
+    ],
+    "titulo_blog": "La Pista · Blog de historia y leyendas de la salsa y la bachata"
+  }
+}
