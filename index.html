@@ -415,7 +415,10 @@ section{position:relative}
 
 /* ═════════ EVENTOS ═════════ */
 .eventos-lista{display:grid;gap:14px;margin-top:40px}
-.evento .acc-ev{display:flex;flex-direction:column;gap:8px}
+.evento .acc-ev{display:flex;flex-direction:column;gap:8px;width:200px}
+.evento .acc-ev .btn{width:100%}
+.ev-pill{display:inline-block;vertical-align:middle;margin-right:10px;padding:3px 10px;border-radius:999px;font-family:var(--f-texto);font-size:.68rem;font-weight:800;letter-spacing:.1em;background:var(--oro);color:#1a0805}
+.ev-pill.hoy{background:#3cff7b;color:#0b2a14;animation:latido 1.2s infinite}
 .evento{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;padding:18px 22px;border-radius:var(--r);background:rgba(255,255,255,.035);border:1px solid var(--borde);transition:transform .3s,background .3s}
 .evento:hover{transform:translateX(6px);background:rgba(255,201,60,.07)}
 .evento .fecha{width:78px;text-align:center;border-radius:14px;padding:8px 0;background:var(--grad-sol);color:#1a0805;line-height:1}
@@ -423,7 +426,7 @@ section{position:relative}
 .evento .fecha span{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
 .evento h3{font-size:1.35rem;margin:0 0 .2em}
 .evento p{margin:0;color:var(--suave);font-size:.9rem}
-@media (max-width:640px){.evento{grid-template-columns:auto 1fr}.evento .acc-ev{grid-column:1/-1;flex-direction:row}.evento .acc-ev .btn{flex:1}}
+@media (max-width:640px){.evento{grid-template-columns:auto 1fr}.evento .acc-ev{grid-column:1/-1;width:100%}}
 
 /* ═════════ BLOG ═════════ */
 .blog{background:linear-gradient(180deg,var(--negro),#120605)}
@@ -1668,22 +1671,42 @@ function initLocales(){
 /* ═════════ EVENTOS ═════════ */
 const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-function initEventos(){
+/* Fecha y hora actuales en Santiago de Chile, sea cual sea la zona horaria del visitante */
+function ahoraSantiago(){
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { hoy: new Date(+p.year, +p.month - 1, +p.day), min: (+p.hour) * 60 + (+p.minute) };
+  } catch(e){ const d = new Date(); return { hoy: new Date(d.getFullYear(), d.getMonth(), d.getDate()), min: d.getHours() * 60 + d.getMinutes() }; }
+}
+const aMin = h => { const m = /^(\d{1,2}):(\d{2})/.exec(h || ''); return m ? (+m[1]) * 60 + (+m[2]) : 0; };
+const DURACION_CLASE = 120; // minutos: la clase de hoy se sigue mostrando hasta 2 h después de su inicio
+let eventosDia = '';
+function renderEventos(){
+  const { hoy, min } = ahoraSantiago();
+  eventosDia = hoy.toDateString();
   const lista = [];
-  const hoy = new Date(); hoy.setHours(0,0,0,0);
   CONFIG.clasesSemanales.forEach(c => {
     const d = new Date(hoy); d.setDate(d.getDate() + ((c.dia - d.getDay() + 7) % 7));
+    if (+d === +hoy && min > aMin(c.hora) + DURACION_CLASE) d.setDate(d.getDate() + 7); // la de hoy ya terminó
     for (let i = 0; i < CONFIG.semanasAgenda; i++){
       const f = new Date(d); f.setDate(d.getDate() + i * 7);
       lista.push({ f, titulo: c.titulo, lugar: c.lugar, hora: c.hora, texto: c.texto, modalidad: c.modalidad, compra: c.compra });
     }
   });
-  CONFIG.eventos.forEach(e => { const f = new Date(e.fecha + 'T00:00:00'); if (f >= hoy) lista.push({ f, titulo: e.titulo, lugar: e.lugar, hora: e.hora, texto: e.texto, modalidad: e.modalidad || '' }); });
-  lista.sort((a, b) => a.f - b.f);
-  $('#eventos-lista').innerHTML = lista.map((e, i) => `<article class="evento rv${i ? ' d' + Math.min(i, 3) : ''}">
+  CONFIG.eventos.forEach(e => { const f = new Date(e.fecha + 'T00:00:00'); if (f >= hoy) lista.push({ f, titulo: e.titulo, lugar: e.lugar, hora: e.hora, texto: e.texto, modalidad: e.modalidad || '', compra: e.compra }); });
+  lista.sort((a, b) => a.f - b.f || aMin(a.hora) - aMin(b.hora));
+  const manana = new Date(hoy); manana.setDate(hoy.getDate() + 1);
+  const cuando = f => +f === +hoy ? '<span class="ev-pill hoy">¡Hoy!</span>' : +f === +manana ? '<span class="ev-pill">Mañana</span>' : '';
+  $('#eventos-lista').innerHTML = lista.map((e, i) => `<article class="evento in">
     <div class="fecha"><b>${e.f.getDate()}</b><span>${MESES[e.f.getMonth()]}</span></div>
-    <div><h3>${esc(e.titulo)}</h3><p>${esc(DIAS[e.f.getDay()])}${e.hora ? ' · ' + esc(e.hora) + ' h' : ''} · ${esc(e.lugar)}</p>${e.texto ? `<p>${esc(e.texto)}</p>` : ''}</div>
+    <div><h3>${cuando(e.f)}${esc(e.titulo)}</h3><p>${esc(DIAS[e.f.getDay()])}${e.hora ? ' · ' + esc(e.hora) + ' h' : ''} · ${esc(e.lugar)}</p>${e.texto ? `<p>${esc(e.texto)}</p>` : ''}</div>
     <div class="acc-ev">${e.compra ? `<a class="btn btn-sm" href="${esc(e.compra)}" target="_blank" rel="noopener" data-ev="preventa">Comprar preventa</a>` : ''}<button class="btn btn-sm btn-ghost" type="button" data-modalidad-ev="${esc(e.modalidad || '')}" data-voy="${esc(e.titulo)} (${DIAS[e.f.getDay()]} ${e.f.getDate()} de ${MESES[e.f.getMonth()]})">Avisar que voy</button></div></article>`).join('');
+}
+function initEventos(){
+  renderEventos();
+  // Si la página queda abierta, la agenda se actualiza sola al cambiar el día o al terminar una clase
+  setInterval(renderEventos, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renderEventos(); });
   $('#eventos-lista').addEventListener('click', e => {
     const b = e.target.closest('[data-voy]'); if (!b) return;
     $('#f-msg').value = 'Quiero ir a: ' + b.dataset.voy + '.';
