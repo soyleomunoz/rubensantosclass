@@ -505,6 +505,14 @@ body.sin-scroll{overflow:hidden}
 .campo.error .err{display:block}
 .fila{display:grid;gap:16px}
 @media (min-width:560px){.fila{grid-template-columns:1fr 1fr}}
+.campo:has(.autocompletar){position:relative;z-index:20}
+.autocompletar{position:relative;z-index:60}
+.autocompletar-lista{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:50;list-style:none;margin:0;padding:8px;max-height:230px;overflow-y:auto;background:#1c0b08;border:1px solid rgba(255,201,60,.3);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.autocompletar-lista li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:.95rem;color:var(--texto);transition:background .2s}
+.autocompletar-lista li:hover,.autocompletar-lista li.resaltado{background:rgba(242,106,27,.18);color:var(--crema)}
+.chip-enter{display:none;flex-shrink:0;padding:2px 8px;border-radius:6px;font-size:.7rem;font-weight:700;color:#1a0805;background:var(--oro)}
+.autocompletar-lista li:only-child .chip-enter,.autocompletar-lista li:hover .chip-enter,.autocompletar-lista li.resaltado .chip-enter{display:inline-block}
+.autocompletar-lista:hover li.resaltado:not(:hover) .chip-enter{display:none}
 .form .nota{font-size:.8rem;color:var(--suave);margin:12px 0 0}
 .form .ok{display:none;margin-top:14px;padding:14px;border-radius:12px;background:rgba(60,255,123,.08);border:1px solid rgba(60,255,123,.35);font-size:.9rem}
 .form .ok.on{display:block}
@@ -924,7 +932,7 @@ body.sin-wa .fab-top{bottom:22px}
     <form class="form rv" id="form" novalidate>
       <div class="fila">
         <div class="campo"><label for="f-nombre">Tu nombre *</label><input id="f-nombre" name="nombre" autocomplete="given-name" required><p class="err">Cuéntanos cómo te llamas.</p></div>
-        <div class="campo"><label for="f-comuna">Comuna</label><input id="f-comuna" name="comuna" autocomplete="address-level2" placeholder="Ej: Ñuñoa"></div>
+        <div class="campo"><label for="f-comuna">Comuna</label><div class="autocompletar"><input id="f-comuna" name="comuna" autocomplete="off" placeholder="Ej: Ñuñoa" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="lista-comunas"><ul class="autocompletar-lista" id="lista-comunas" role="listbox" aria-label="Sugerencias de comunas" hidden></ul></div></div>
       </div>
       <div class="fila">
         <div class="campo"><label for="f-modalidad">Modalidad *</label>
@@ -1812,6 +1820,51 @@ function initContacto(){
     okBox.classList.add('on');
   });
   $$('#form input, #form select').forEach(i => i.addEventListener('input', () => i.closest('.campo').classList.remove('error')));
+  initComunas();
+}
+
+/* Autocompletado de comunas (mismo patrón que katyalmadeluz) */
+function initComunas(){
+  const COMUNAS = ['Cerrillos','Cerro Navia','Conchalí','El Bosque','Estación Central','Huechuraba',
+    'Independencia','La Cisterna','La Florida','La Granja','La Pintana','La Reina','Las Condes',
+    'Lo Barnechea','Lo Espejo','Lo Prado','Macul','Maipú','Ñuñoa','Pedro Aguirre Cerda','Peñalolén',
+    'Providencia','Pudahuel','Puente Alto','Quilicura','Quinta Normal','Recoleta','Renca',
+    'San Bernardo','San Joaquín','San Miguel','San Ramón','Santiago Centro','Vitacura'];
+  const input = $('#f-comuna'), lista = $('#lista-comunas');
+  let idx = -1;
+  const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const cerrar = () => { lista.hidden = true; lista.innerHTML = ''; input.setAttribute('aria-expanded', 'false'); idx = -1; };
+  const elegir = c => { input.value = c; cerrar(); input.focus(); };
+  function filtrar(){
+    const t = norm(input.value.trim()); if (!t){ cerrar(); return; }
+    const hay = COMUNAS.filter(c => norm(c).includes(t)); if (!hay.length){ cerrar(); return; }
+    lista.innerHTML = '';
+    hay.forEach((c, i) => {
+      const li = document.createElement('li'); li.setAttribute('role', 'option'); li.id = 'comuna-op-' + i; li.dataset.comuna = c;
+      const n = document.createElement('span'); n.textContent = c;
+      const k = document.createElement('span'); k.className = 'chip-enter'; k.setAttribute('aria-hidden', 'true'); k.textContent = '↵ Enter';
+      li.append(n, k);
+      li.addEventListener('mousedown', ev => { ev.preventDefault(); elegir(c); }); // antes que el blur del input
+      lista.appendChild(li);
+    });
+    lista.hidden = false; input.setAttribute('aria-expanded', 'true'); idx = -1; input.removeAttribute('aria-activedescendant');
+  }
+  input.addEventListener('input', filtrar);
+  input.addEventListener('blur', () => setTimeout(cerrar, 120));
+  input.addEventListener('keydown', ev => {
+    if (lista.hidden) return;
+    const items = $$('li', lista);
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp'){
+      ev.preventDefault(); idx += ev.key === 'ArrowDown' ? 1 : -1;
+      if (idx < 0) idx = items.length - 1; if (idx >= items.length) idx = 0;
+      items.forEach((li, i) => li.classList.toggle('resaltado', i === idx));
+      items[idx].scrollIntoView({ block: 'nearest' }); input.setAttribute('aria-activedescendant', items[idx].id);
+    } else if (ev.key === 'Enter'){
+      // Con la lista abierta, Enter elige (el resaltado o la única sugerencia) y no envía el formulario
+      if (idx > -1){ ev.preventDefault(); elegir(items[idx].dataset.comuna); }
+      else if (items.length === 1){ ev.preventDefault(); elegir(items[0].dataset.comuna); }
+    } else if (ev.key === 'Escape'){ ev.stopPropagation(); cerrar(); }
+  });
 }
 
 /* ═════════ INICIO ═════════ */
