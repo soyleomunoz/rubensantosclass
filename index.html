@@ -375,6 +375,12 @@ section{position:relative}
 .reel .tapa small{color:var(--suave);font-size:.78rem}
 .reel .tapa .ondas{position:absolute;top:36%;left:50%;width:86px;height:86px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--naranja);animation:onda 2s infinite}
 @keyframes onda{0%{transform:translate(-50%,-50%) scale(1);opacity:.8}100%{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px;background:#120605}
+.reel .play-centro{position:absolute;inset:0;width:100%;border:0;padding:0;cursor:pointer;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.25));border-radius:20px}
+.reel .play-centro .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:82px;height:82px;border-radius:50%;background:var(--grad-sol);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(242,106,27,.22),0 10px 40px rgba(0,0,0,.6);transition:transform .3s}
+.reel .play-centro:hover .play{transform:translate(-50%,-50%) scale(1.1)}
+.reel .play-centro .play svg{width:34px;height:34px;margin-left:5px;color:#1a0805}
+.reel .play-centro .ondas{position:absolute;top:50%;left:50%;width:82px;height:82px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--naranja);animation:onda 2s infinite}
 .reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;border-radius:20px}
 .reel-pie{display:flex;justify-content:center;margin-top:28px}
 
@@ -827,9 +833,6 @@ body.sin-wa .fab-top{bottom:22px}
       <p class="lead rv d1">Gente real, aprendiendo de verdad y pasándolo increíble. Dale play y mira lo que te estás perdiendo.</p>
     </div>
     <div class="reels-grid" id="reels-grid"></div>
-    <div class="reel-pie rv"><a class="btn btn-ghost" href="https://www.instagram.com/rubensantosclass/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-      Sigue a @rubensantosclass</a></div>
   </div>
 </section>
 
@@ -1262,10 +1265,12 @@ const CONFIG = {
   // Pareja del hero: deja vacío para usar la ilustración animada. Acepta video (webm/mp4 con fondo transparente u oscuro) o imagen (png/gif/webp).
   hero: { parejaVideo: '', parejaImagen: '' },
   // Reels de Instagram que se muestran en "Así se vive una clase" (código que aparece en instagram.com/reel/<código>/)
+  // Videos de la sección "Así se vive una clase". Sube los MP4 (vertical 9:16, idealmente < 15 MB) a la carpeta video/.
+  // poster = imagen que se ve antes de reproducir. Si el MP4 aún no existe, se muestra el reel de Instagram como respaldo.
   reels: [
-    { id: 'DZifH_0vVWr', titulo: 'Pareja en la pista', texto: 'Así se siente la conexión' },
-    { id: 'DZYDnbmxnmO', titulo: 'Clase grupal', texto: 'Todos a la pista, nadie mirando' },
-    { id: 'DZTWi3pNI1E', titulo: 'Practicando en pareja', texto: 'Paso a paso y con sonrisa' }
+    { id: 'DZifH_0vVWr', titulo: 'Pareja en la pista', video: 'video/reel-1.mp4', poster: 'video/reel-1.jpg' },
+    { id: 'DZYDnbmxnmO', titulo: 'Clase grupal', video: 'video/reel-2.mp4', poster: 'video/reel-2.jpg' },
+    { id: 'DZTWi3pNI1E', titulo: 'Practicando en pareja', video: 'video/reel-3.mp4', poster: 'video/reel-3.jpg' }
   ],
   locales: [
     {
@@ -1612,17 +1617,27 @@ function initReveal(){
 /* ═════════ REELS ═════════ */
 function initReels(){
   const g = $('#reels-grid');
-  g.innerHTML = CONFIG.reels.map((r, i) => `<div class="reel rv d${i}"><button class="tapa" type="button" data-reel="${esc(r.id)}" aria-label="Ver reel: ${esc(r.titulo)}">
-    <span class="ondas" aria-hidden="true"></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-    <b>${esc(r.titulo)}</b><small>${esc(r.texto)} · toca para ver</small></button></div>`).join('');
-  g.addEventListener('click', e => {
-    const b = e.target.closest('[data-reel]'); if (!b) return;
-    if (Player.sonando) Player.parar();
+  g.innerHTML = CONFIG.reels.map((r, i) => `<div class="reel rv d${i}">
+    <video playsinline preload="none" poster="${esc(r.poster)}" ${r.video ? `src="${esc(r.video)}"` : ''} aria-label="Video: ${esc(r.titulo)}"></video>
+    <button class="play-centro" type="button" data-i="${i}" aria-label="Reproducir video: ${esc(r.titulo)}"><span class="ondas" aria-hidden="true"></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>`).join('');
+  const respaldo = (card, r) => {
     const f = document.createElement('iframe');
-    f.src = 'https://www.instagram.com/reel/' + encodeURIComponent(b.dataset.reel) + '/embed/';
-    f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.setAttribute('allowfullscreen', ''); f.loading = 'lazy';
-    b.replaceWith(f);
+    f.src = 'https://www.instagram.com/reel/' + encodeURIComponent(r.id) + '/embed/';
+    f.title = r.titulo; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.setAttribute('allowfullscreen', '');
+    card.innerHTML = ''; card.appendChild(f);
+  };
+  g.addEventListener('click', e => {
+    const b = e.target.closest('.play-centro'); if (!b) return;
+    const card = b.closest('.reel'), r = CONFIG.reels[+b.dataset.i], v = $('video', card);
+    if (Player.sonando) Player.parar();
+    $$('#reels-grid video').forEach(o => { if (o !== v) o.pause(); });
+    if (!r.video){ respaldo(card, r); return; }
+    v.addEventListener('error', () => respaldo(card, r), { once: true });
+    v.controls = true; b.hidden = true;
+    v.play().catch(() => {});
   });
+  g.addEventListener('pause', e => { const c = e.target.closest && e.target.closest('.reel'); if (c && e.target.ended){ e.target.controls = false; $('.play-centro', c).hidden = false; } }, true);
+  g.addEventListener('ended', e => { const c = e.target.closest('.reel'); if (c){ e.target.controls = false; e.target.load(); $('.play-centro', c).hidden = false; } }, true);
 }
 
 /* ═════════ LOCALES ═════════ */
