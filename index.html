@@ -394,6 +394,7 @@ section{position:relative}
 .local h3{font-size:1.9rem}
 .local .dato{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;color:var(--texto);font-size:.95rem}
 .local .dato svg{width:20px;height:20px;color:var(--naranja);flex:0 0 auto;margin-top:3px}
+.local .cuerpo>.btn{margin-bottom:6px}
 .local .redes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:.84rem;font-weight:700;text-decoration:none;color:var(--crema);background:rgba(255,255,255,.06);border:1px solid var(--borde);transition:background .2s,border-color .2s,transform .2s}
 .chip:hover{background:rgba(255,201,60,.14);border-color:var(--oro);color:var(--crema);transform:translateY(-2px)}
@@ -402,6 +403,7 @@ section{position:relative}
 
 /* ═════════ EVENTOS ═════════ */
 .eventos-lista{display:grid;gap:14px;margin-top:40px}
+.evento .acc-ev{display:flex;flex-direction:column;gap:8px}
 .evento{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;padding:18px 22px;border-radius:var(--r);background:rgba(255,255,255,.035);border:1px solid var(--borde);transition:transform .3s,background .3s}
 .evento:hover{transform:translateX(6px);background:rgba(255,201,60,.07)}
 .evento .fecha{width:78px;text-align:center;border-radius:14px;padding:8px 0;background:var(--grad-sol);color:#1a0805;line-height:1}
@@ -409,7 +411,7 @@ section{position:relative}
 .evento .fecha span{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
 .evento h3{font-size:1.35rem;margin:0 0 .2em}
 .evento p{margin:0;color:var(--suave);font-size:.9rem}
-@media (max-width:640px){.evento{grid-template-columns:auto 1fr}.evento .btn{grid-column:1/-1}}
+@media (max-width:640px){.evento{grid-template-columns:auto 1fr}.evento .acc-ev{grid-column:1/-1;flex-direction:row}.evento .acc-ev .btn{flex:1}}
 
 /* ═════════ BLOG ═════════ */
 .blog{background:linear-gradient(180deg,var(--negro),#120605)}
@@ -774,7 +776,8 @@ body.sin-wa .fab-top{bottom:22px}
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
         <h3>En Havana Salsa</h3>
         <p>Todos los viernes desde las 20:30 h, en uno de los locales más clásicos del Barrio Bellavista: una clase de salsa y otra de bachata, y después te quedas al social a practicar lo aprendido.</p>
-        <ul><li>Viernes desde las 20:30 h: salsa + bachata</li><li>Entrada con trago de cortesía y social</li><li>Preventa en la web de Havana Salsa o en portería</li><li>Estacionamiento privado</li><li>Dominica 142, Bellavista, Recoleta</li></ul>
+        <ul><li>Viernes desde las 20:30 h: salsa + bachata</li><li>Entrada con trago de cortesía y social</li><li>Entrada y estacionamiento: preventa en <a href="https://havanasalsaclub.com/" target="_blank" rel="noopener" data-ev="preventa">havanasalsaclub.com</a> o en portería</li><li>Estacionamiento privado</li><li>Dominica 142, Bellavista, Recoleta</li></ul>
+        <a class="btn btn-sm" href="https://havanasalsaclub.com/" target="_blank" rel="noopener" data-ev="preventa" style="margin-bottom:12px">Comprar preventa</a>
         <a class="mas" href="#locales">Ver el local →</a>
       </article>
       <article class="card rv d1">
@@ -885,10 +888,10 @@ body.sin-wa .fab-top{bottom:22px}
       <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Dónde hace clases Rubén?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>En Havana Salsa (Dominica 142, Barrio Bellavista, Recoleta) los viernes desde las 20:30 h, en El Coyote (Av. Pajaritos 2680, Maipú) los miércoles a las 21:00 h, a domicilio dentro de Santiago y online.</p></div></div></div>
       <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Qué estilos enseña?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>Salsa en línea, salsa cubana (casino) y bachata. ¿No sabes cuál elegir? Revisa el blog para conocer las diferencias o pregúntale a Rubén cuál te acomoda más.</p></div></div></div>
       <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Qué es "quedarse al social"?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>Después de la clase se abre la pista de baile para todos. Es el momento de practicar lo que aprendiste con música real y con otras parejas. Lo tienes tanto en Havana Salsa como en El Coyote.</p></div></div></div>
-      <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Hay estacionamiento?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>Sí. Havana Salsa y El Coyote tienen estacionamiento privado.</p></div></div></div>
+      <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Hay estacionamiento?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>Sí. Ambos locales tienen estacionamiento privado. En Havana Salsa puedes comprar el estacionamiento junto con tu entrada en <a href="https://havanasalsaclub.com/" target="_blank" rel="noopener">havanasalsaclub.com</a>.</p></div></div></div>
       <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Hace clases fuera de Santiago?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>Las clases presenciales y a domicilio son solo en Santiago. Si vives en otra ciudad, las clases online son tu opción.</p></div></div></div>
       <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Tengo que ir con pareja?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>Cuéntale a Rubén si vienes solo o acompañado cuando le escribas, así te orienta sobre la modalidad que más te conviene.</p></div></div></div>
-      <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Cómo reservo y cuánto cuesta?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>En <strong>El Coyote</strong> (miércoles 21:00 h) la entrada es gratuita: solo llega. En <strong>Havana Salsa</strong> (viernes desde las 20:30 h) compras la preventa en la web de Havana Salsa o en portería, y la entrada incluye un trago de cortesía. Para clases a domicilio, online o particulares, escríbele a Rubén desde el formulario o por Instagram y te cuenta los valores.</p></div></div></div>
+      <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Cómo reservo y cuánto cuesta?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>En <strong>El Coyote</strong> (miércoles 21:00 h) la entrada es gratuita: solo llega. En <strong>Havana Salsa</strong> (viernes desde las 20:30 h) compras la preventa de tu entrada y del estacionamiento en <a href="https://havanasalsaclub.com/" target="_blank" rel="noopener">havanasalsaclub.com</a> o en portería, y la entrada incluye un trago de cortesía. Para clases a domicilio, online o particulares, escríbele a Rubén desde el formulario o por Instagram y te cuenta los valores.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -1270,12 +1273,13 @@ const CONFIG = {
     {
       nombre: 'Havana Salsa', apodo: 'La Havana', dia: 'Viernes desde las 20:30 h', c1: '#f26a1b', c2: '#d7261e',
       texto: 'Restaurante y salsoteca de ambiente cubano en el corazón del Barrio Bellavista, abierto desde 1996. Los viernes Rubén hace una clase de salsa y otra de bachata, y después se abre la pista al social.',
-      detalles: ['Viernes desde las 20:30 h: clase de salsa y clase de bachata', 'Compra la preventa en la web de Havana Salsa o directo en portería', 'La entrada incluye un trago de cortesía', 'Después de las clases, quédate al social: se abre la pista para practicar lo aprendido', 'Estacionamiento privado'],
+      detalles: ['Viernes desde las 20:30 h: clase de salsa y clase de bachata', 'Compra tu entrada y estacionamiento en preventa en havanasalsaclub.com o directo en portería', 'La entrada incluye un trago de cortesía', 'Después de las clases, quédate al social: se abre la pista para practicar lo aprendido', 'Estacionamiento privado'],
       direccion: 'Dominica 142, Barrio Bellavista, Recoleta',
       mapa: 'https://www.google.com/maps/search/?api=1&query=Havana+Salsa+Dominica+142+Recoleta+Santiago',
+      compra: { url: 'https://havanasalsaclub.com/', txt: 'Comprar preventa' },
       redes: [
         { tipo: 'instagram', url: 'https://www.instagram.com/havanasalsa/', txt: '@havanasalsa' },
-        { tipo: 'web', url: 'https://linktr.ee/HavanaSalsa.Oficial', txt: 'Sitio y reservas' }
+        { tipo: 'web', url: 'https://havanasalsaclub.com/', txt: 'havanasalsaclub.com' }
       ]
     },
     {
@@ -1293,7 +1297,7 @@ const CONFIG = {
   // Clases fijas semanales (se muestran automáticamente las próximas fechas). dia: 0=domingo … 3=miércoles … 5=viernes
   clasesSemanales: [
     { dia: 5, hora: '20:30', titulo: 'Clase de salsa + clase de bachata', lugar: 'Havana Salsa · Dominica 142, Bellavista', modalidad: 'Clase grupal en Havana Salsa (Bellavista)',
-      texto: 'Preventa en la web de Havana Salsa o en portería. La entrada incluye un trago de cortesía y el social para practicar. Estacionamiento privado.' },
+      texto: 'Entrada y estacionamiento en preventa en havanasalsaclub.com o en portería. La entrada incluye un trago de cortesía y el social para practicar.', compra: 'https://havanasalsaclub.com/' },
     { dia: 3, hora: '21:00', titulo: 'Clase con Rubén · ¡entrada gratis!', lugar: 'El Coyote · Av. Pajaritos 2680, Maipú', modalidad: 'Clase grupal en El Coyote (Maipú)',
       texto: 'Entrada gratuita. Después de la clase, social con la pista abierta. Estacionamiento privado.' }
   ],
@@ -1637,6 +1641,7 @@ function initLocales(){
     <div class="cuerpo"><span class="dia">${esc(l.dia)}</span>${l.gratis ? '<span class="dia dia-gratis">Entrada gratis</span>' : ''}<h3>${esc(l.nombre)}</h3><p style="color:var(--suave)">${esc(l.texto)}</p>
     ${l.detalles ? `<ul class="detalles">${l.detalles.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     <p class="dato">${ICO.pin}<span>${esc(l.direccion)}</span></p>
+    ${l.compra ? `<a class="btn btn-sm" href="${esc(l.compra.url)}" target="_blank" rel="noopener" data-ev="preventa">${esc(l.compra.txt)}</a>` : ''}
     <div class="redes"><a class="chip" href="${esc(l.mapa)}" target="_blank" rel="noopener">${ICO.mapa}Cómo llegar</a>
     ${l.redes.map(r => `<a class="chip" href="${esc(r.url)}" target="_blank" rel="noopener">${ICO[r.tipo] || ICO.web}${esc(r.txt)}</a>`).join('')}</div></div></article>`).join('');
 }
@@ -1651,7 +1656,7 @@ function initEventos(){
     const d = new Date(hoy); d.setDate(d.getDate() + ((c.dia - d.getDay() + 7) % 7));
     for (let i = 0; i < CONFIG.semanasAgenda; i++){
       const f = new Date(d); f.setDate(d.getDate() + i * 7);
-      lista.push({ f, titulo: c.titulo, lugar: c.lugar, hora: c.hora, texto: c.texto, modalidad: c.modalidad });
+      lista.push({ f, titulo: c.titulo, lugar: c.lugar, hora: c.hora, texto: c.texto, modalidad: c.modalidad, compra: c.compra });
     }
   });
   CONFIG.eventos.forEach(e => { const f = new Date(e.fecha + 'T00:00:00'); if (f >= hoy) lista.push({ f, titulo: e.titulo, lugar: e.lugar, hora: e.hora, texto: e.texto, modalidad: e.modalidad || '' }); });
@@ -1659,7 +1664,7 @@ function initEventos(){
   $('#eventos-lista').innerHTML = lista.map((e, i) => `<article class="evento rv${i ? ' d' + Math.min(i, 3) : ''}">
     <div class="fecha"><b>${e.f.getDate()}</b><span>${MESES[e.f.getMonth()]}</span></div>
     <div><h3>${esc(e.titulo)}</h3><p>${esc(DIAS[e.f.getDay()])}${e.hora ? ' · ' + esc(e.hora) + ' h' : ''} · ${esc(e.lugar)}</p>${e.texto ? `<p>${esc(e.texto)}</p>` : ''}</div>
-    <button class="btn btn-sm btn-ghost" type="button" data-modalidad-ev="${esc(e.modalidad || '')}" data-voy="${esc(e.titulo)} (${DIAS[e.f.getDay()]} ${e.f.getDate()} de ${MESES[e.f.getMonth()]})">Avisar que voy</button></article>`).join('');
+    <div class="acc-ev">${e.compra ? `<a class="btn btn-sm" href="${esc(e.compra)}" target="_blank" rel="noopener" data-ev="preventa">Comprar preventa</a>` : ''}<button class="btn btn-sm btn-ghost" type="button" data-modalidad-ev="${esc(e.modalidad || '')}" data-voy="${esc(e.titulo)} (${DIAS[e.f.getDay()]} ${e.f.getDate()} de ${MESES[e.f.getMonth()]})">Avisar que voy</button></div></article>`).join('');
   $('#eventos-lista').addEventListener('click', e => {
     const b = e.target.closest('[data-voy]'); if (!b) return;
     $('#f-msg').value = 'Quiero ir a: ' + b.dataset.voy + '.';
@@ -1737,6 +1742,7 @@ function initContacto(){
   else { document.body.classList.add('sin-wa'); $('#f-enviar').textContent = 'Enviar por Instagram'; }
   $$('[data-modalidad]').forEach(a => a.addEventListener('click', () => { $('#f-modalidad').value = a.dataset.modalidad; }));
   $$('[data-ev="instagram"]').forEach(a => a.addEventListener('click', () => evento('Contact', true)));
+  document.addEventListener('click', e => { if (e.target.closest('[data-ev="preventa"]')) evento('Schedule', true); });
   const f = $('#form');
   f.addEventListener('submit', async e => {
     e.preventDefault();
