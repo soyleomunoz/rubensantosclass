@@ -323,7 +323,7 @@ footer{{border-top:1px solid var(--bd);color:var(--mu);font-size:.88rem;padding:
     <span class="cat">{E(a['categoria'])}</span>
     <h1>{E(a['titulo'])}</h1>
     <p class="dek">{E(a['resumen'])}</p>
-    <div class="metarow"><p class="meta">{E(CFG.get('firma', CFG['nombre']))} · <time datetime="{a['fecha']}">{fecha_larga(a['fecha'])}</time>{lectura}</p>{boton}</div>
+    <div class="metarow"><p class="meta">{E(CFG.get('firma', CFG['nombre']))}{'' if CFG.get('sin_fecha') else f' · <time datetime="{a["fecha"]}">{fecha_larga(a["fecha"])}</time>' + lectura}</p>{boton}</div>
     {portada}
     {toc_html}
 {cuerpo}

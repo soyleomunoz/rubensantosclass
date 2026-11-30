@@ -439,7 +439,10 @@ section{position:relative}
 .blog-card a.cover{display:block;aspect-ratio:1200/630;overflow:hidden}
 .blog-card a.cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .blog-card:hover a.cover img{transform:scale(1.06)}
-.blog-card .info{padding:18px 20px 22px;flex:1}
+.blog-card .info{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column}
+.blog-card .info p{flex:1}
+.blog-card .ver-mas{position:relative;z-index:2;align-self:flex-start;margin-top:16px;display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;background:var(--grad-sol);color:#1a0805;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.blog-card .ver-mas:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(242,106,27,.45);color:#1a0805}
 .blog-card .cat{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--naranja)}
 .blog-card h3{font-size:1.4rem;margin:.35em 0 .4em}
 .blog-card h3 a{color:var(--crema);text-decoration:none}
@@ -1742,13 +1745,13 @@ function initBlog(){
   const g = $('#blog-grid'), arts = Object.values(ARTICLES).sort((a, b) => b.fecha.localeCompare(a.fecha));
   g.innerHTML = arts.map((a, i) => `<article class="blog-card rv d${i % 4}" data-cat="${esc(a.cat)}">
     <a class="cover" href="blog/${a.slug}.html" data-art="${a.slug}" tabindex="-1" aria-hidden="true"><img src="${a.cover}" width="1200" height="630" alt="" loading="lazy"></a>
-    <div class="info"><span class="cat">${esc(a.cat)}</span><h3><a href="blog/${a.slug}.html" data-art="${a.slug}">${esc(a.title)}</a></h3><p>${esc(a.resumen)}</p></div></article>`).join('');
+    <div class="info"><span class="cat">${esc(a.cat)}</span><h3><a href="blog/${a.slug}.html" data-art="${a.slug}">${esc(a.title)}</a></h3><p>${esc(a.resumen)}</p><a class="ver-mas" href="blog/${a.slug}.html" data-art="${a.slug}" aria-label="Ver más: ${esc(a.title)}">Ver más <span aria-hidden="true">→</span></a></div></article>`).join('');
   const modal = $('#modal-art');
   function abrir(slug, origen){
     const a = arts.find(x => x.slug === slug); if (!a) return;
     $('#art-cat').textContent = a.cat;
     $('#art-cuerpo').innerHTML = `<img class="portada" src="${a.cover}" width="1200" height="630" alt="${esc(a.title)}"><div class="art"><h2 id="art-titulo">${esc(a.title)}</h2>
-      <p class="meta">${fechaLarga(a.fecha)} · ${a.lectura} min de lectura · Rubén Santos</p>${a.html}
+      <p class="meta">Por Rubén Santos</p>${a.html}
       <div class="cta-art"><p><strong>¿Te dieron ganas de bailar?</strong> La teoría está buena, pero en la pista se aprende de verdad. Reserva tu clase con Rubén.</p><a class="btn btn-sm" href="#contacto" data-cerrar-ir>Quiero mi clase</a></div></div>`;
     window.gxArticuloActual = { url: 'blog/' + a.slug + '.html', titulo: a.title };
     abrirModal(modal, origen);
