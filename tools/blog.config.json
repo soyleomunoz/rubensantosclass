@@ -36,9 +36,9 @@
   "cta": {
     "titulo": "¿Te dieron ganas de bailar?",
     "texto": "La teoría está buena, pero en la pista se aprende de verdad. Reserva tu clase de salsa o bachata con Rubén en Santiago: en Havana Salsa, en El Coyote, a domicilio u online.",
-    "boton": "Reservar mi clase",
-    "url": "https://soyleomunoz.github.io/rubensantosclass/#contacto",
-    "boton_corto": "Reservar"
+    "boton": "Escríbele por WhatsApp",
+    "url": "https://wa.me/56942890516?text=Hola%20Rub%C3%A9n%2C%20le%C3%AD%20tu%20blog%20y%20quiero%20informaci%C3%B3n%20sobre%20tus%20clases%20%F0%9F%92%83",
+    "boton_corto": "WhatsApp"
   },
   "creditos_html": "Hecho con 💛 en Santiago, Chile · Desarrollado por <a href=\"https://gestixpro.cl/\">GestixPro</a>",
   "fuentes_html": "<style id=\"local-fonts\">\n/* Tipografías alojadas en el sitio (Fontsource, licencia OFL) */\n@font-face{font-family:\"Anton\";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/anton-latin-400-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Permanent Marker\";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/permanent-marker-latin-400-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Montserrat\";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/montserrat-latin-400-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Montserrat\";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/montserrat-latin-400-italic.woff2) format(\"woff2\")}\n@font-face{font-family:\"Montserrat\";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/montserrat-latin-500-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Montserrat\";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/montserrat-latin-600-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Montserrat\";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/montserrat-latin-700-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Montserrat\";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/montserrat-latin-800-normal.woff2) format(\"woff2\")}\n</style>",
@@ -87,7 +87,7 @@
       "Ubicación: Santiago, Chile (clases presenciales solo en Santiago)",
       "Havana Salsa (Dominica 142, Barrio Bellavista, Recoleta): viernes desde las 20:30 h, una clase de salsa y otra de bachata; entrada y estacionamiento en preventa en https://havanasalsaclub.com/ o en portería; la entrada incluye un trago de cortesía y el social; estacionamiento privado",
       "El Coyote (Av. Pajaritos 2680, Maipú): miércoles a las 21:00 h, una clase; entrada gratuita y social; estacionamiento privado",
-      "Contacto: Instagram https://www.instagram.com/rubensantosclass/",
+      "Contacto: WhatsApp +56 9 4289 0516 (https://wa.me/56942890516) · Instagram https://www.instagram.com/rubensantosclass/",
       "Estilos: salsa en línea, salsa cubana (casino), bachata"
     ],
     "paginas": [
