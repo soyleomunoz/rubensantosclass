@@ -38,6 +38,7 @@
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/montserrat-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:800;font-display:swap;src:url(../assets/fonts/montserrat-latin-800-normal.woff2) format("woff2")}
 </style>
+<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script>
 <style>
 :root{--bg:#0b0605;--bg2:#1a0907;--tx:#f1e3d3;--mu:#c7ae99;--ac:#f26a1b;--ac2:#ffc93c;--bd:rgba(255,201,60,0.16);--hd:#fff3df;--btn-tx:#1a0805;--hbg:color-mix(in srgb,#0b0605 92%,transparent);--htx:#f1e3d3;--gx-bg:#f26a1b;--gx-fg:#1a0805;--gx-bg-hover:#ffc93c;--gx-fg-hover:#1a0805}
 *{box-sizing:border-box}html,body{overflow-x:hidden}

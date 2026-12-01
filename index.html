@@ -26,6 +26,7 @@
 <meta name="twitter:image" content="https://soyleomunoz.github.io/rubensantosclass/og-image.jpg">
 <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/permanent-marker-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -81,7 +82,7 @@ html{touch-action:pan-y pinch-zoom}
 body{position:relative;width:100%}
 body{margin:0;background:var(--negro);color:var(--texto);font-family:var(--f-texto);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased}
 img,svg,video,iframe{max-width:100%}
-img{height:auto;display:block}
+img{height:auto;display:block;-webkit-user-drag:none;-webkit-touch-callout:none}
 a{color:var(--oro)}
 a:hover{color:var(--crema)}
 h1,h2,h3,h4{font-family:var(--f-titulo);font-weight:400;letter-spacing:.01em;line-height:1.05;color:var(--crema);margin:0 0 .5em;text-transform:uppercase}
