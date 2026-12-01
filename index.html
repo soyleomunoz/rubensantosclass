@@ -1341,7 +1341,8 @@ const ARTICLES = {
 const CONFIG = {
   // WhatsApp de Rubén con código país, sin + ni espacios (ej: '56912345678'). Vacío = se usa Instagram.
   whatsapp: '56942890516',
-  whatsappMensaje: 'Hola Rubén, vi tu web y quiero información sobre tus clases de salsa y bachata 💃',
+  whatsappMensaje: 'Hola Rubén 👋 Quiero información sobre tus clases de salsa y bachata 💃',
+  whatsappFirma: 'Mensaje enviado desde la web de Rubén Santos',
   instagram: 'rubensantosclass',
   // Playlist de Spotify (ID que aparece en open.spotify.com/playlist/<ID>). Puede ser una de Rubén.
   spotifyPlaylist: '0Q0GQM4RvwREw6DvTODkkr',
@@ -1895,7 +1896,24 @@ function initFaq(){
 function initContacto(){
   const wa = CONFIG.whatsapp.replace(/\D/g, '');
   const fab = $('#fab-wa');
-  if (wa){ fab.hidden = false; fab.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(CONFIG.whatsappMensaje); fab.addEventListener('click', () => evento('Contact', true)); $('#f-enviar').textContent = 'Enviar por WhatsApp'; }
+  /* Todo enlace a WhatsApp de la landing lleva la firma de la web, desde dónde se envió y la opción elegida (si hay) */
+  const ORIGEN_WA = { inicio: 'portada', ruben: 'sección Rubén', clases: 'sección de clases', reels: 'videos', locales: 'sección de locales', eventos: 'próximos eventos', blog: 'blog', faq: 'preguntas frecuentes', contacto: 'sección de contacto' };
+  const textoWA = (origen) => {
+    const sel = $('#f-modalidad'), op = sel && sel.value ? sel.value : '';
+    return `${CONFIG.whatsappMensaje}${op ? '\nOpción elegida: ' + op : ''}\n\n— ${CONFIG.whatsappFirma} (${origen})`;
+  };
+  const origenDe = (a) => {
+    if (a.id === 'fab-wa') return 'botón flotante de WhatsApp';
+    if (a.closest('footer')) return 'pie de página';
+    if (a.closest('#politica-de-privacidad')) return 'política de privacidad';
+    const d = a.closest('dialog'); if (d){ const t = $('h2,h3', d); return t ? 'artículo «' + t.textContent.trim() + '»' : 'blog'; }
+    const sec = a.closest('section[id]'); return sec ? (ORIGEN_WA[sec.id] || 'web') : 'web';
+  };
+  if (wa) document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="wa.me/"]'); if (!a) return;
+    a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(textoWA(origenDe(a)));
+  }, true);
+  if (wa){ fab.hidden = false; fab.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(textoWA('botón flotante de WhatsApp')); fab.addEventListener('click', () => evento('Contact', true)); $('#f-enviar').textContent = 'Enviar por WhatsApp'; }
   else { document.body.classList.add('sin-wa'); $('#f-enviar').textContent = 'Enviar por Instagram'; }
   $$('[data-modalidad]').forEach(a => a.addEventListener('click', () => { $('#f-modalidad').value = a.dataset.modalidad; }));
   $$('[data-ev="instagram"]').forEach(a => a.addEventListener('click', () => evento('Contact', true)));
@@ -1909,7 +1927,7 @@ function initContacto(){
     });
     if (!ok) return;
     const d = Object.fromEntries(new FormData(f));
-    const txt = `Hola Rubén 👋 Soy ${d.nombre.trim()}${d.comuna ? ' de ' + d.comuna.trim() : ''}.\nMe interesa: ${d.modalidad}${d.estilo ? '\nEstilo: ' + d.estilo : ''}\nNivel: ${d.nivel}${d.mensaje.trim() ? '\n' + d.mensaje.trim() : ''}\n(Te escribo desde tu web)`;
+    const txt = `Hola Rubén 👋 Soy ${d.nombre.trim()}${d.comuna ? ' de ' + d.comuna.trim() : ''}.\nOpción elegida: ${d.modalidad}${d.estilo ? '\nEstilo: ' + d.estilo : ''}\nNivel: ${d.nivel}${d.mensaje.trim() ? '\n' + d.mensaje.trim() : ''}\n\n— ${CONFIG.whatsappFirma} (formulario de contacto)`;
     const okBox = $('#f-ok');
     evento('Lead', true);
     if (wa){
