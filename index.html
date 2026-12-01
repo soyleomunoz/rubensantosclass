@@ -248,12 +248,18 @@ section{position:relative}
 /* pareja */
 .pareja{position:absolute;left:50%;bottom:9%;height:min(62%,560px);aspect-ratio:3/4;transform:translateX(-50%);z-index:7;display:grid;place-items:end center}
 .pareja svg,.pareja img,.pareja video{height:100%;width:auto;max-width:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
-.pareja.con-imagen{aspect-ratio:880/1033;height:min(66%,600px)}
+.pareja.con-imagen{aspect-ratio:880/1033;height:min(54%,500px);bottom:7%}
 .pareja .cuerpo-baile{position:absolute;inset:0;transform-origin:62% 100%}
 .pareja .cuerpo-baile img{position:absolute;inset:0;height:100%;width:100%;max-width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 0 18px rgba(242,106,27,.35)) drop-shadow(0 20px 30px rgba(0,0,0,.7))}
 .pareja .sombra-piso{position:absolute;left:12%;right:6%;bottom:-2%;height:9%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%);animation:sombraPiso 1.333s ease-in-out infinite}
 /* Vaivén de cadera: se inclina de lado a lado pivotando en los pies, como el paso básico */
-.pareja.anim-salsa .cuerpo-baile,.pareja.anim-suave .cuerpo-baile{animation:vaivenSalsa 1.333s ease-in-out infinite}
+.pareja.anim-salsa .cuerpo-baile{animation:vaivenSalsa 1.333s ease-in-out infinite}
+/* Suave: balanceo lento y respiración leve, sin rebotes */
+.pareja.anim-suave .cuerpo-baile{animation:vaivenSuave 2.667s ease-in-out infinite}
+.pareja.anim-suave .cuerpo-baile img{animation:brilloSuave 5.333s ease-in-out infinite}
+.pareja.anim-suave .sombra-piso{animation-duration:2.667s}
+@keyframes vaivenSuave{0%,100%{transform:rotate(-.8deg) translateX(-.4%) scale(1)}50%{transform:rotate(.8deg) translateX(.4%) scale(1.008)}}
+@keyframes brilloSuave{0%,100%{filter:drop-shadow(0 0 12px rgba(242,106,27,.25)) drop-shadow(0 18px 28px rgba(0,0,0,.7))}50%{filter:drop-shadow(0 0 20px rgba(255,201,60,.38)) drop-shadow(0 18px 28px rgba(0,0,0,.7))}}
 .pareja.anim-salsa .cuerpo-baile img{animation:brilloRitmo .667s ease-in-out infinite}
 /* Rebote en cada tiempo (lo dispara el ritmo del reproductor) */
 .pareja .cuerpo-baile.golpe img{animation:rebote .28s ease-out,brilloRitmo .667s ease-in-out infinite}
@@ -302,6 +308,7 @@ section{position:relative}
   .hero-txt h1{font-size:clamp(2.4rem,4.2vw,4.4rem);margin:0 0 .25em}
   .hero-txt p{margin:0 0 22px}
   .pareja{left:62%}
+  .pareja.con-imagen{left:71%}
   .dj{left:47%}
   .led{left:55%;width:min(560px,46vw)}
 }
@@ -310,7 +317,8 @@ section{position:relative}
   .mesa-pub{width:clamp(96px,30vw,140px)}
   .mesas.izq .mesa-pub:nth-child(2),.mesas.der .mesa-pub:nth-child(2){display:none}
   .pareja{height:min(44%,400px);bottom:30%}
-  .pareja.con-imagen{height:min(46%,420px)}
+  .pareja.con-imagen{height:min(31%,280px);bottom:32%;left:69%}
+  .dj{left:26%;width:50vw}
   .hero-txt{padding:60px 16px 138px;background:linear-gradient(180deg,transparent 0%,rgba(7,3,3,.8) 30%,rgba(7,3,3,.96) 100%)}
   .hero-txt p{display:none}
   .hero-txt .kicker{font-size:.66rem;letter-spacing:.16em;margin-bottom:8px}
@@ -1303,7 +1311,7 @@ const CONFIG = {
   // Pareja del hero: deja vacío para usar la ilustración animada. Acepta video (webm/mp4 con fondo transparente u oscuro) o imagen (png/gif/webp).
   // parejaAnimacion: 'salsa' (vaivén + rebote al ritmo), 'suave' (solo vaivén) o '' (quieta).
   // parejaVideo acepta WebM con transparencia; si se usa, reemplaza a la imagen.
-  hero: { parejaVideo: '', parejaImagen: 'img/pareja.webp', parejaAnimacion: 'salsa' },
+  hero: { parejaVideo: '', parejaImagen: 'img/pareja.webp', parejaAnimacion: 'suave' },
   // Reels de Instagram que se muestran en "Así se vive una clase" (código que aparece en instagram.com/reel/<código>/)
   // Videos de la sección "Así se vive una clase". Sube los MP4 (vertical 9:16, idealmente < 15 MB) a la carpeta video/.
   // poster = imagen que se ve antes de reproducir. Si el MP4 aún no existe, se muestra el reel de Instagram como respaldo.
