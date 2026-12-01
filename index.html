@@ -1949,6 +1949,9 @@ function initComunas(){
 
 /* ═════════ INICIO ═════════ */
 $('#anio').textContent = new Date().getFullYear();
+// Al recargar, siempre partir en la portada (salvo enlaces con #sección)
+try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(e){}
+if (location.hash.length <= 1){ scrollTo(0, 0); addEventListener('pageshow', () => scrollTo(0, 0)); }
 initConsent(); Player.init(); initSpotify(); initEscena(); initNav(); initReels(); initLocales(); initEventos(); initModales(); initBlog(); initFaq(); initContacto(); initReveal(); initPuerta();
 $$('[data-ev="hero-cta"]').forEach(a => a.addEventListener('click', () => evento('ViewContent')));
 })();
