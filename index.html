@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rubén Santos · Clases de salsa y bachata en Santiago</title>
-<meta name="description" content="Aprende salsa en línea, salsa cubana y bachata con Rubén Santos en Santiago: clases en Havana Salsa (Bellavista) y El Coyote (Maipú), a domicilio y online. Técnica, estilo y conexión.">
-<meta name="keywords" content="clases de salsa Santiago, clases de bachata Santiago, profesor de salsa, salsa en línea, salsa cubana, casino, clases a domicilio, clases online, Havana Salsa, Bellavista, Maipú">
+<meta name="description" content="Clases particulares de salsa y bachata con Rubén Santos en Santiago, a domicilio u online. También eventos y clases en Havana Salsa (Bellavista) y El Coyote (Maipú).">
+<meta name="keywords" content="clases particulares de salsa, clases de salsa a domicilio, clases de salsa Santiago, clases de bachata Santiago, profesor de salsa, salsa en línea, salsa cubana, casino, clases a domicilio, clases online, Havana Salsa, Bellavista, Maipú">
 <meta name="author" content="Rubén Santos">
 <meta name="theme-color" content="#0b0605">
 <link rel="canonical" href="https://soyleomunoz.github.io/rubensantosclass/">
@@ -15,14 +15,14 @@
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Rubén Santos · Profesor de salsa y bachata">
 <meta property="og:title" content="Rubén Santos · Clases de salsa y bachata en Santiago">
-<meta property="og:description" content="Clases en Havana Salsa (Bellavista) y El Coyote (Maipú), a domicilio y online. La pista te está esperando.">
+<meta property="og:description" content="Clases particulares a domicilio u online, eventos y clases en Havana Salsa (Bellavista) y El Coyote (Maipú). La pista te está esperando.">
 <meta property="og:url" content="https://soyleomunoz.github.io/rubensantosclass/">
 <meta property="og:image" content="https://soyleomunoz.github.io/rubensantosclass/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rubén Santos · Clases de salsa y bachata en Santiago">
-<meta name="twitter:description" content="Clases en Havana Salsa (Bellavista) y El Coyote (Maipú), a domicilio y online.">
+<meta name="twitter:description" content="Clases particulares a domicilio u online, eventos y clases en Havana Salsa (Bellavista) y El Coyote (Maipú).">
 <meta name="twitter:image" content="https://soyleomunoz.github.io/rubensantosclass/og-image.jpg">
 <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/permanent-marker-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,11 +33,11 @@
   "@graph":[
     {"@type":"Person","@id":"https://soyleomunoz.github.io/rubensantosclass/#ruben","name":"Rubén Santos","jobTitle":"Profesor de salsa y bachata","telephone":"+56942890516","url":"https://soyleomunoz.github.io/rubensantosclass/","image":"https://soyleomunoz.github.io/rubensantosclass/img/logo.png","sameAs":["https://www.instagram.com/rubensantosclass/"],"knowsAbout":["Salsa en línea","Salsa cubana","Casino","Bachata"],"areaServed":{"@type":"City","name":"Santiago, Chile"}},
     {"@type":"Service","name":"Clases de salsa y bachata","provider":{"@id":"https://soyleomunoz.github.io/rubensantosclass/#ruben"},"areaServed":"Santiago, Chile","serviceType":"Clases de baile","hasOfferCatalog":{"@type":"OfferCatalog","name":"Modalidades","itemListElement":[
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Clases particulares de salsa y bachata a domicilio en Santiago"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Clases particulares de salsa y bachata online"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Clases de baile para eventos y grupos (cumpleaños, despedidas, matrimonios, empresas) en Santiago"}},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Clases de salsa y bachata los viernes desde las 20:30 h en Havana Salsa, Dominica 142, Barrio Bellavista, Recoleta"}},
-      {"@type":"Offer","price":"0","priceCurrency":"CLP","itemOffered":{"@type":"Service","name":"Clase de baile los miércoles a las 21:00 h en El Coyote, Av. Pajaritos 2680, Maipú (entrada gratuita)"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Clases presenciales a domicilio en Santiago"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Clases online"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Clases particulares"}}]}},
+      {"@type":"Offer","price":"0","priceCurrency":"CLP","itemOffered":{"@type":"Service","name":"Clase de baile los miércoles a las 21:00 h en El Coyote, Av. Pajaritos 2680, Maipú (entrada gratuita)"}}]}},
     {"@type":"WebSite","name":"Rubén Santos · Profesor de salsa y bachata","url":"https://soyleomunoz.github.io/rubensantosclass/","inLanguage":"es-CL"},
     {"@type":"Blog","name":"La Pista · Blog de salsa y bachata","url":"https://soyleomunoz.github.io/rubensantosclass/#blog","inLanguage":"es-CL"},
     {"@type":"FAQPage","mainEntity":[
@@ -363,7 +363,24 @@ section{position:relative}
 
 /* ═════════ CLASES ═════════ */
 .clases{background:linear-gradient(180deg,var(--negro),var(--vino) 50%,var(--negro))}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:44px}
+.card-estrella{position:relative;margin-top:44px;border-radius:calc(var(--r) + 6px);padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(22px,4vw,48px);align-items:center;background:radial-gradient(ellipse at 0% 0%,rgba(242,106,27,.28),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1.5px solid rgba(255,201,60,.55);box-shadow:0 24px 60px rgba(215,38,30,.25)}
+.card-estrella .tag{position:absolute;top:18px;right:18px;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--grad-sol);color:#1a0805}
+.card-estrella .ico{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;background:var(--grad-sol);color:#1a0805;margin-bottom:16px;box-shadow:0 10px 24px rgba(242,106,27,.35)}
+.card-estrella .ico svg{width:32px;height:32px}
+.card-estrella h3{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:.3em}
+.card-estrella p{color:var(--texto);font-size:1.02rem;margin-bottom:22px}
+.estrella-acc{display:flex;flex-wrap:wrap;gap:12px}
+.estrella-lista{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.estrella-lista li{padding:14px 16px 14px 46px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid var(--borde);position:relative}
+.estrella-lista li::before{content:"";position:absolute;left:16px;top:17px;width:18px;height:18px;border-radius:50%;background:var(--grad-sol) ;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm-1.6 17.2-5-5 1.7-1.7 3.3 3.3 7.3-7.3 1.7 1.7-9 9Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm-1.6 17.2-5-5 1.7-1.7 3.3 3.3 7.3-7.3 1.7 1.7-9 9Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.estrella-lista b{display:block;color:var(--crema);font-size:.98rem}
+.estrella-lista span{display:block;color:var(--suave);font-size:.86rem}
+@media (max-width:760px){
+  .card-estrella{grid-template-columns:1fr;padding:26px 20px}
+  .card-estrella .tag{top:14px;right:14px}
+  .estrella-acc .btn{flex:1 1 100%}
+}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:22px}
 .card{position:relative;border-radius:var(--r);padding:28px 24px 24px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--borde);overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s;display:flex;flex-direction:column}
 .card::before{content:"";position:absolute;inset:auto -40% -60% -40%;height:70%;background:radial-gradient(ellipse,rgba(242,106,27,.35),transparent 65%);opacity:0;transition:opacity .4s}
 .card:hover{transform:translateY(-6px);border-color:rgba(255,201,60,.5);box-shadow:0 24px 50px rgba(0,0,0,.5)}
@@ -837,10 +854,35 @@ body.sin-wa .fab-top{bottom:22px}
     <div class="centro">
       <span class="kicker rv">Elige cómo bailar</span>
       <h2 class="h-sec rv" id="clases-titulo">Clases a tu <span class="brocha">ritmo</span></h2>
-      <p class="lead rv d1">En grupo y con ambiente de salsoteca, en la comodidad de tu casa o desde la pantalla. Tú eliges la pista; Rubén pone el ritmo.</p>
+      <p class="lead rv d1">Clases particulares en tu casa u online, clases para tu evento o, si quieres ambiente de salsoteca, nos vemos en los locales donde Rubén enseña.</p>
     </div>
+    <article class="card-estrella rv">
+      <span class="tag">La más pedida</span>
+      <div class="estrella-txt">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="6" r="2.5"/><circle cx="16" cy="6" r="2.5"/><path d="M8 9v5l-2 6M8 14l2 6M16 9v5l2 6M16 14l-2 6M8 11l8 0"/></svg></div>
+        <h3>Clases particulares</h3>
+        <p>Rubén se enfoca solo en ti: tu nivel, tu ritmo y lo que quieres lograr. Es la forma más rápida de aprender a bailar o de pulir lo que ya sabes, en tu casa o por videollamada.</p>
+        <div class="estrella-acc">
+          <a class="btn" href="#contacto" data-modalidad="Clase particular a domicilio">Quiero una clase en mi casa</a>
+          <a class="btn btn-ghost" href="#contacto" data-modalidad="Clase particular online">Prefiero online</a>
+        </div>
+      </div>
+      <ul class="estrella-lista">
+        <li><b>A domicilio</b><span>Rubén va a tu casa, dentro de Santiago</span></li>
+        <li><b>Online</b><span>Por videollamada, estés donde estés</span></li>
+        <li><b>Solo, en pareja o con amigos</b><span>Tú decides con quién bailas</span></li>
+        <li><b>Desde cero</b><span>O para perfeccionar giros, estilo y conexión</span></li>
+      </ul>
+    </article>
     <div class="cards">
       <article class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 5-14 9 9-14 5Z"/><path d="M14 3c0 2 1 3 3 3M19 9c1-1 2-1 3 0M15 2l.5 1M21 6l-1 .5"/></svg></div>
+        <h3>Eventos y grupos</h3>
+        <p>Cumpleaños, despedidas, matrimonios o tu empresa: una clase que se transforma en fiesta.</p>
+        <ul><li>En tu casa o en tu evento</li><li>Solo en Santiago</li></ul>
+        <a class="mas" href="#contacto" data-modalidad="Evento o grupo">Cotizar mi evento →</a>
+      </article>
+      <article class="card rv d1">
         <span class="tag">Viernes 20:30</span>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
         <h3>En La Havana</h3>
@@ -848,7 +890,7 @@ body.sin-wa .fab-top{bottom:22px}
         <ul><li>Trago de cortesía</li><li>Bellavista</li></ul>
         <a class="mas" href="#locales">Ver el local →</a>
       </article>
-      <article class="card rv d1">
+      <article class="card rv d2">
         <span class="tag tag-gratis">Entrada gratis</span>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
         <h3>En El Coyote</h3>
@@ -856,32 +898,11 @@ body.sin-wa .fab-top{bottom:22px}
         <ul><li>Miércoles 21:00 h</li><li>Maipú</li></ul>
         <a class="mas" href="#locales">Ver el local →</a>
       </article>
-      <article class="card rv d2">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div>
-        <h3>A domicilio</h3>
-        <p>Rubén va a tu casa o a donde se arme el carrete. Ideal para partir sin vergüenza.</p>
-        <ul><li>Solo en Santiago</li><li>Tú, en pareja o grupo</li></ul>
-        <a class="mas" href="#contacto" data-modalidad="A domicilio">Pedir clase a domicilio →</a>
-      </article>
-      <article class="card rv d3">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m10 8 4 2-4 2Z"/></svg></div>
-        <h3>Online</h3>
-        <p>Corre el living, pon la cámara y a bailar, estés donde estés.</p>
-        <ul><li>Desde donde estés</li><li>Horario a coordinar</li></ul>
-        <a class="mas" href="#contacto" data-modalidad="Online">Pedir clase online →</a>
-      </article>
-      <article class="card rv">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="6" r="2.5"/><circle cx="16" cy="6" r="2.5"/><path d="M8 9v5l-2 6M8 14l2 6M16 9v5l2 6M16 14l-2 6M8 11l8 0"/></svg></div>
-        <h3>Particulares</h3>
-        <p>Uno a uno o en pareja, para avanzar más rápido y pulir detalles.</p>
-        <ul><li>Presencial u online</li><li>A tu nivel</li></ul>
-        <a class="mas" href="#contacto" data-modalidad="Clase particular">Pedir clase particular →</a>
-      </article>
     </div>
 
     <div class="pasos">
       <div class="paso rv"><h3>Escríbele a Rubén</h3><p>Cuéntale tu nivel (cero también vale), qué estilo te llama y la modalidad que prefieres.</p></div>
-      <div class="paso rv d1"><h3>Coordinan la clase</h3><p>Eliges local, domicilio u online y dejan día y hora listos.</p></div>
+      <div class="paso rv d1"><h3>Coordinan la clase</h3><p>Clase en tu casa, online o en un local: dejan día y hora listos.</p></div>
       <div class="paso rv d2"><h3>Llegas y bailas</h3><p>Desde el paso básico hasta las vueltas. Lo único que tienes que traer son las ganas.</p></div>
     </div>
   </div>
@@ -954,9 +975,9 @@ body.sin-wa .fab-top{bottom:22px}
       <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Qué estilos enseña?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>Salsa en línea, salsa cubana (casino) y bachata. ¿No sabes cuál elegir? Revisa el blog para conocer las diferencias o pregúntale a Rubén cuál te acomoda más.</p></div></div></div>
       <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Qué es "quedarse al social"?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>Después de la clase se abre la pista de baile para todos. Es el momento de practicar lo que aprendiste con música real y con otras parejas. Lo tienes tanto en Havana Salsa como en El Coyote.</p></div></div></div>
       <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Hay estacionamiento?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>Sí. Ambos locales tienen estacionamiento privado. En Havana Salsa puedes comprar el estacionamiento junto con tu entrada en <a href="https://havanasalsaclub.com/" target="_blank" rel="noopener">havanasalsaclub.com</a>.</p></div></div></div>
-      <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Hace clases fuera de Santiago?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>Las clases presenciales y a domicilio son solo en Santiago. Si vives en otra ciudad, las clases online son tu opción.</p></div></div></div>
+      <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Hace clases fuera de Santiago?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>Las clases particulares a domicilio, los eventos y las clases en los locales son solo en Santiago. Si vives en otra ciudad, las clases online son tu opción.</p></div></div></div>
       <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Tengo que ir con pareja?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>Cuéntale a Rubén si vienes solo o acompañado cuando le escribas, así te orienta sobre la modalidad que más te conviene.</p></div></div></div>
-      <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Cómo reservo y cuánto cuesta?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>En <strong>El Coyote</strong> (miércoles 21:00 h) la entrada es gratuita: solo llega. En <strong>Havana Salsa</strong> (viernes desde las 20:30 h) compras la preventa de tu entrada y del estacionamiento en <a href="https://havanasalsaclub.com/" target="_blank" rel="noopener">havanasalsaclub.com</a> o en portería, y la entrada incluye un trago de cortesía. Para clases a domicilio, online o particulares, escríbele a Rubén por <a href="https://wa.me/56942890516" target="_blank" rel="noopener" data-ev="wa">WhatsApp al +56 9 4289 0516</a> y te cuenta los valores.</p></div></div></div>
+      <div class="faq-item rv"><h3 class="sr-only">Pregunta</h3><button type="button" aria-expanded="false">¿Cómo reservo y cuánto cuesta?<span class="mas-ico" aria-hidden="true">+</span></button><div class="faq-resp"><div><p>En <strong>El Coyote</strong> (miércoles 21:00 h) la entrada es gratuita: solo llega. En <strong>Havana Salsa</strong> (viernes desde las 20:30 h) compras la preventa de tu entrada y del estacionamiento en <a href="https://havanasalsaclub.com/" target="_blank" rel="noopener">havanasalsaclub.com</a> o en portería, y la entrada incluye un trago de cortesía. Para clases particulares (a domicilio u online) o para tu evento, escríbele a Rubén por <a href="https://wa.me/56942890516" target="_blank" rel="noopener" data-ev="wa">WhatsApp al +56 9 4289 0516</a> y te cuenta los valores.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -982,11 +1003,11 @@ body.sin-wa .fab-top{bottom:22px}
         <div class="campo"><label for="f-modalidad">Modalidad *</label>
           <select id="f-modalidad" name="modalidad" required>
             <option value="">Elige una</option>
+            <option>Clase particular a domicilio</option>
+            <option>Clase particular online</option>
+            <option>Evento o grupo</option>
             <option value="Clase grupal en Havana Salsa (Bellavista)">Havana Salsa, Bellavista · viernes 20:30</option>
             <option value="Clase grupal en El Coyote (Maipú)">El Coyote, Maipú · miércoles 21:00 · gratis</option>
-            <option>A domicilio</option>
-            <option>Online</option>
-            <option>Clase particular</option>
           </select><p class="err">Elige una modalidad.</p></div>
         <div class="campo"><label for="f-estilo">Estilo</label>
           <select id="f-estilo" name="estilo">
@@ -1649,7 +1670,7 @@ function initEscena(){
     pj.innerHTML = `<span class="sombra-piso" aria-hidden="true"></span><div class="cuerpo-baile"><img src="${esc(CONFIG.hero.parejaImagen)}" alt="Pareja bailando salsa, del logo de Rubén Santos" width="722" height="849"></div>`;
   }
   // Cinta
-  const palabras = ['Salsa en línea','Bachata','Salsa cubana','Técnica','Estilo','Conexión','Viernes en Havana Salsa','Miércoles gratis en El Coyote','A domicilio','Online'];
+  const palabras = ['Clases particulares','Salsa en línea','Bachata','Salsa cubana','A domicilio','Online','Eventos','Viernes en Havana Salsa','Miércoles gratis en El Coyote'];
   const html = palabras.map(p => `<span>${p}</span>`).join('');
   $('#cinta').innerHTML = html + html;
 }

@@ -35,7 +35,7 @@
   ],
   "cta": {
     "titulo": "¿Te dieron ganas de bailar?",
-    "texto": "La teoría está buena, pero en la pista se aprende de verdad. Reserva tu clase de salsa o bachata con Rubén en Santiago: en Havana Salsa, en El Coyote, a domicilio u online.",
+    "texto": "La teoría está buena, pero en la pista se aprende de verdad. Reserva tu clase particular de salsa o bachata con Rubén: a domicilio en Santiago u online. También en Havana Salsa y El Coyote.",
     "boton": "Escríbele por WhatsApp",
     "url": "https://wa.me/56942890516?text=Hola%20Rub%C3%A9n%2C%20le%C3%AD%20tu%20blog%20y%20quiero%20informaci%C3%B3n%20sobre%20tus%20clases%20%F0%9F%92%83",
     "boton_corto": "WhatsApp"
@@ -65,7 +65,7 @@
     "estilo": "lateral",
     "fondo": "radial-gradient(circle at 78% 55%,#f9a01b 0,#f26a1b 18%,#d7261e 30%,#3a0d0a 52%,#0b0605 75%)"
   },
-  "og_pie": "Havana Salsa · El Coyote · A domicilio · Online",
+  "og_pie": "Clases particulares · A domicilio · Online · Eventos",
   "fuente": {
     "literal": "ARTICLES",
     "formato": "html",
@@ -82,7 +82,7 @@
     }
   },
   "llms": {
-    "resumen": "Rubén Santos es profesor de salsa y bachata en Santiago de Chile. Enseña salsa en línea, salsa cubana (casino) y bachata con foco en técnica, estilo y conexión. Hace clases grupales en Havana Salsa (Dominica 142, Barrio Bellavista, Recoleta) los viernes desde las 20:30 h y en El Coyote (Av. Pajaritos 2680, Maipú) los miércoles a las 21:00 h, con entrada gratuita, además de clases presenciales a domicilio dentro de Santiago, clases online y particulares.",
+    "resumen": "Rubén Santos es profesor de salsa y bachata en Santiago de Chile. Su servicio principal son las clases particulares. Enseña salsa en línea, salsa cubana (casino) y bachata con foco en técnica, estilo y conexión. Hace clases grupales en Havana Salsa (Dominica 142, Barrio Bellavista, Recoleta) los viernes desde las 20:30 h y en El Coyote (Av. Pajaritos 2680, Maipú) los miércoles a las 21:00 h, con entrada gratuita, Las clases particulares son a domicilio dentro de Santiago u online; también hace clases para eventos y grupos (cumpleaños, despedidas, matrimonios, empresas).",
     "datos": [
       "Ubicación: Santiago, Chile (clases presenciales solo en Santiago)",
       "Havana Salsa (Dominica 142, Barrio Bellavista, Recoleta): viernes desde las 20:30 h, una clase de salsa y otra de bachata; entrada y estacionamiento en preventa en https://havanasalsaclub.com/ o en portería; la entrada incluye un trago de cortesía y el social; estacionamiento privado",
