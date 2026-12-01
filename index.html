@@ -1853,8 +1853,8 @@ function initBlog(){
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
     e.preventDefault(); abrir(l.dataset.art, l);
   });
-  /* Paginación: POR_PAGINA entradas por página, respetando el filtro activo */
-  const POR_PAGINA = 4, pager = $('#blog-pager');
+  /* Paginación: 4 entradas por página en computador y 3 en el celular, respetando el filtro activo */
+  const mqBlog = matchMedia('(max-width:760px)'); let POR_PAGINA = mqBlog.matches ? 3 : 4; const pager = $('#blog-pager');
   let filtro = 'todos', pagina = 1;
   function pintarBlog(scroll){
     const visibles = $$('.blog-card', g).filter(c => filtro === 'todos' || c.dataset.cat === filtro);
@@ -1878,6 +1878,8 @@ function initBlog(){
     filtro = b.dataset.filtro; pagina = 1; pintarBlog(false);
   });
   pintarBlog(false);
+  const cambioBlog = () => { const n = mqBlog.matches ? 3 : 4; if (n !== POR_PAGINA){ POR_PAGINA = n; pagina = 1; pintarBlog(false); } };
+  mqBlog.addEventListener ? mqBlog.addEventListener('change', cambioBlog) : mqBlog.addListener(cambioBlog);
   const m = location.hash.match(/^#articulo-(.+)$/); if (m) abrir(decodeURIComponent(m[1]));
 }
 
