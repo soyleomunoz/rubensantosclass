@@ -476,6 +476,12 @@ section{position:relative}
 .blog-card p{font-size:.9rem;color:var(--suave);margin:0}
 .blog-card .meta{position:absolute;left:20px;bottom:20px;font-size:.78rem;color:var(--suave)}
 .blog-card[hidden]{display:none}
+.blog-pager{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:34px}
+.blog-pager button{min-width:44px;height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--borde);background:rgba(255,255,255,.05);color:var(--crema);font-weight:800;font-size:.95rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.blog-pager button:hover:not(:disabled){border-color:var(--oro);color:var(--oro)}
+.blog-pager button[aria-current="page"]{background:var(--grad-sol);color:#1a0805;border-color:transparent}
+.blog-pager button:disabled{opacity:.35;cursor:default}
+.blog-pager .pg-nav{font-size:1.3rem;line-height:1}
 /* modal artículo */
 dialog.modal{width:min(820px,100% - 24px);max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--borde);border-radius:22px;background:#120706;color:var(--texto);box-shadow:0 30px 90px rgba(0,0,0,.8);overflow:hidden}
 dialog.modal[open]{display:flex;flex-direction:column}
@@ -919,6 +925,7 @@ body.sin-wa .fab-top{bottom:22px}
       </div>
     </div>
     <div class="blog-grid" id="blog-grid"></div>
+    <nav class="blog-pager" id="blog-pager" aria-label="Páginas del blog" hidden></nav>
   </div>
 </section>
 
@@ -1811,10 +1818,31 @@ function initBlog(){
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
     e.preventDefault(); abrir(l.dataset.art, l);
   });
+  /* Paginación: POR_PAGINA entradas por página, respetando el filtro activo */
+  const POR_PAGINA = 4, pager = $('#blog-pager');
+  let filtro = 'todos', pagina = 1;
+  function pintarBlog(scroll){
+    const visibles = $$('.blog-card', g).filter(c => filtro === 'todos' || c.dataset.cat === filtro);
+    const total = Math.max(1, Math.ceil(visibles.length / POR_PAGINA));
+    pagina = Math.min(Math.max(1, pagina), total);
+    $$('.blog-card', g).forEach(c => c.hidden = true);
+    visibles.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA).forEach(c => { c.hidden = false; c.classList.add('in'); });
+    if (total < 2){ pager.hidden = true; pager.innerHTML = ''; }
+    else {
+      pager.hidden = false;
+      let h = `<button type="button" class="pg-nav" data-pg="${pagina - 1}" ${pagina === 1 ? 'disabled' : ''} aria-label="Página anterior">‹</button>`;
+      for (let i = 1; i <= total; i++) h += `<button type="button" class="pg-num" data-pg="${i}" ${i === pagina ? 'aria-current="page"' : ''} aria-label="Página ${i}">${i}</button>`;
+      h += `<button type="button" class="pg-nav" data-pg="${pagina + 1}" ${pagina === total ? 'disabled' : ''} aria-label="Página siguiente">›</button>`;
+      pager.innerHTML = h;
+    }
+    if (scroll) $('#blog').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }
+  pager.addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (!b || b.disabled) return; pagina = +b.dataset.pg; pintarBlog(true); });
   $$('.tabs button').forEach(b => b.onclick = () => {
     $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
-    $$('.blog-card', g).forEach(c => c.hidden = !(b.dataset.filtro === 'todos' || c.dataset.cat === b.dataset.filtro));
+    filtro = b.dataset.filtro; pagina = 1; pintarBlog(false);
   });
+  pintarBlog(false);
   const m = location.hash.match(/^#articulo-(.+)$/); if (m) abrir(decodeURIComponent(m[1]));
 }
 
