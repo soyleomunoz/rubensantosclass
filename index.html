@@ -248,7 +248,7 @@ section{position:relative}
 /* pareja */
 .pareja{position:absolute;left:50%;bottom:9%;height:min(62%,560px);aspect-ratio:3/4;transform:translateX(-50%);z-index:7;display:grid;place-items:end center}
 .pareja svg,.pareja img,.pareja video{height:100%;width:auto;max-width:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
-.pareja.con-imagen{aspect-ratio:880/1033;height:min(54%,500px);bottom:7%}
+.pareja.con-imagen{aspect-ratio:715/845;height:min(54%,500px);bottom:7%}
 .pareja .cuerpo-baile{position:absolute;inset:0;transform-origin:62% 100%}
 .pareja .cuerpo-baile img{position:absolute;inset:0;height:100%;width:100%;max-width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 0 18px rgba(242,106,27,.35)) drop-shadow(0 20px 30px rgba(0,0,0,.7))}
 .pareja .sombra-piso{position:absolute;left:12%;right:6%;bottom:-2%;height:9%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%);animation:sombraPiso 1.333s ease-in-out infinite}
@@ -1626,7 +1626,7 @@ function initEscena(){
   if (CONFIG.hero.parejaVideo){ pj.innerHTML = `<video src="${esc(CONFIG.hero.parejaVideo)}" autoplay muted loop playsinline aria-hidden="true"></video>`; }
   else if (CONFIG.hero.parejaImagen){
     pj.classList.add('con-imagen', 'anim-' + (CONFIG.hero.parejaAnimacion || 'quieta'));
-    pj.innerHTML = `<span class="sombra-piso" aria-hidden="true"></span><div class="cuerpo-baile"><img src="${esc(CONFIG.hero.parejaImagen)}" alt="Pareja bailando salsa, del logo de Rubén Santos" width="880" height="1033"></div>`;
+    pj.innerHTML = `<span class="sombra-piso" aria-hidden="true"></span><div class="cuerpo-baile"><img src="${esc(CONFIG.hero.parejaImagen)}" alt="Pareja bailando salsa, del logo de Rubén Santos" width="715" height="845"></div>`;
   }
   // Cinta
   const palabras = ['Salsa en línea','Bachata','Salsa cubana','Técnica','Estilo','Conexión','Viernes en Havana Salsa','Miércoles gratis en El Coyote','A domicilio','Online'];
