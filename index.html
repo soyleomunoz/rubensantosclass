@@ -324,7 +324,7 @@ section{position:relative}
   .pista{height:46%;z-index:1}
   .pista .piso{inset:-80% 0 0 0;transform:rotateX(42deg)}
   .pista::after{background:linear-gradient(180deg,rgba(7,3,3,.7) 0%,rgba(7,3,3,.15) 12%,rgba(7,3,3,.1) 60%,rgba(7,3,3,.45) 100%)}
-  .hero-txt{padding:60px 16px 34px;background:linear-gradient(180deg,transparent 0%,rgba(7,3,3,.35) 30%,rgba(7,3,3,.5) 100%)}
+  .hero-txt{padding:14px 16px 86px;background:linear-gradient(180deg,transparent 0%,rgba(7,3,3,.35) 30%,rgba(7,3,3,.5) 100%)}
   .hero-txt h1{text-shadow:0 2px 6px #000,0 4px 24px rgba(0,0,0,.95)}
   .hero-txt .kicker{text-shadow:0 1px 6px #000}
   .hero-txt p{display:none}
@@ -626,10 +626,11 @@ body.sin-wa .fab-top{bottom:22px}
 .spoty-pop .carga{height:152px;display:grid;place-items:center;border-radius:12px;background:#1a1a1a;text-align:center;padding:14px}
 /* Móvil: en la portada se ocultan reproductor, WhatsApp y crédito para que la escena luzca completa */
 @media (max-width:760px){
-  .player,.fab-wa,.gx-badge{transition:opacity .35s ease,transform .35s ease,visibility .35s}
+  .player,.fab-wa,.gx-badge{transition:opacity .35s ease,transform .35s ease,visibility .35s,bottom .35s ease}
   body.en-portada .player{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,140%)}
-  body.en-portada .fab-wa,body.en-portada .gx-badge{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(24px)}
-  body.en-portada .fab-wa::before,body.en-portada .fab-wa::after{animation:none}
+  /* En la portada, sin reproductor: WhatsApp y GestixPro bajan al final, bajo los botones */
+  body.en-portada .fab-wa{bottom:16px!important}
+  body.en-portada .gx-badge{bottom:29px!important}
 }
 @media (max-width:760px){
   .pl-info{width:96px}
