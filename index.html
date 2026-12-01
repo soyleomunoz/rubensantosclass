@@ -661,7 +661,7 @@ body.sin-wa .fab-top{bottom:22px}
 }
 @media (max-width:380px){.pl-info{width:70px}.pl-btn.prev{display:none}}
 
-/* Portada: WhatsApp y GestixPro ocultos hasta que el usuario empieza a bajar */
+/* Portada (solo celular): WhatsApp y GestixPro ocultos hasta que el usuario empieza a bajar */
 .fab-wa,.gx-badge{transition:opacity .35s ease,transform .35s ease,visibility .35s}
 body.en-portada .fab-wa,body.en-portada .gx-badge{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(20px)}
 body.en-portada .fab-wa::before,body.en-portada .fab-wa::after{animation:none}
@@ -1704,7 +1704,8 @@ function initPuerta(){
 /* ═════════ NAV, REVEAL, SCROLL ═════════ */
 function initPortada(){
   const umbral = () => Math.min(120, innerHeight * 0.12);
-  const actualizar = () => document.body.classList.toggle('en-portada', scrollY < umbral());
+  const mq = matchMedia('(max-width:760px)'); // Solo en el celular; en el computador van siempre visibles
+  const actualizar = () => document.body.classList.toggle('en-portada', mq.matches && scrollY < umbral());
   addEventListener('scroll', actualizar, { passive: true }); addEventListener('resize', actualizar);
   actualizar();
 }
