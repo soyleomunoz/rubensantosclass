@@ -295,7 +295,7 @@ section{position:relative}
 .hero-txt{position:absolute;left:0;right:0;bottom:0;z-index:10;padding:0 20px clamp(96px,12vh,130px);text-align:center;background:linear-gradient(180deg,transparent 0%,rgba(7,3,3,.65) 40%,rgba(7,3,3,.95) 100%);padding-top:80px}
 .hero-txt .kicker{justify-content:center}
 .hero-txt h1{font-size:clamp(2.2rem,6.6vw,5.4rem);margin:0 auto .2em;max-width:1000px;text-shadow:0 4px 30px rgba(0,0,0,.8)}
-.hero-txt h1 .brocha{font-size:1.02em}
+.hero-txt h1 .brocha{font-size:1.02em;position:relative;padding-bottom:.5em}
 .hero-txt p{color:var(--texto);max-width:620px;margin:0 auto 22px;font-size:clamp(.98rem,1.5vw,1.12rem);text-shadow:0 2px 10px #000}
 .hero-acc{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .hero .pulso{position:absolute;inset:0;z-index:9;pointer-events:none;background:radial-gradient(ellipse at 50% 80%,rgba(242,106,27,calc(var(--beat)*.18)),transparent 60%)}
@@ -307,6 +307,7 @@ section{position:relative}
   .hero-txt::before{content:"";position:absolute;inset:-60px -80px -60px -200px;z-index:-1;background:radial-gradient(ellipse at 30% 50%,rgba(7,3,3,.88) 0%,rgba(7,3,3,.6) 45%,transparent 72%)}
   .hero-txt .kicker,.hero-acc{justify-content:flex-start}
   .hero-txt h1{font-size:clamp(2.4rem,4.2vw,4.4rem);margin:0 0 .25em}
+  .hero-txt h1 .brocha{font-size:min(.94em,3.4rem);white-space:nowrap}
   .hero-txt p{margin:0 0 22px}
   .pareja{left:62%}
   .pareja.con-imagen{left:71%}
@@ -331,7 +332,6 @@ section{position:relative}
   .hero-txt h1{margin-bottom:auto!important}
   .hero-acc{width:100%;margin-top:14px}
   /* Línea animada bajo "bailar de verdad": nace a la izquierda y llega a la derecha */
-  .hero-txt h1 .brocha{position:relative;padding-bottom:.12em}
   .hero-txt h1{text-shadow:0 2px 6px #000,0 4px 24px rgba(0,0,0,.95)}
   .hero-txt .kicker{text-shadow:0 1px 6px #000}
   .hero-txt p{display:none}
@@ -674,12 +674,10 @@ body.en-portada .fab-wa,body.en-portada .gx-badge{opacity:0;visibility:hidden;po
 body.en-portada .fab-wa::before,body.en-portada .fab-wa::after{animation:none}
 
 /* Trazo a mano bajo "bailar de verdad" (solo celular): se dibuja, se borra y se vuelve a dibujar */
-.hero-txt h1 .trazo{display:none;position:absolute;left:-2%;width:104%;bottom:-.2em;height:.42em;overflow:visible;pointer-events:none}
+.hero-txt h1 .trazo{display:block;position:absolute;left:-1%;width:102%;bottom:.1em;height:.36em;overflow:visible;pointer-events:none}
 .hero-txt h1 .trazo path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trazoMano 3.4s cubic-bezier(.55,.1,.35,1) .5s infinite}
 .hero-txt h1 .trazo .t1{stroke:url(#trazo-grad);stroke-width:5;filter:drop-shadow(0 0 4px rgba(242,106,27,.8))}
-.hero-txt h1 .trazo .t2{stroke:var(--oro);stroke-width:2;opacity:.85;animation-delay:.62s}
 @keyframes trazoMano{0%{stroke-dashoffset:1;opacity:1}40%{stroke-dashoffset:0;opacity:1}72%{stroke-dashoffset:0;opacity:1}86%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
-@media (max-width:760px){.hero-txt h1 .trazo{display:block}}
 @media (prefers-reduced-motion:reduce){.hero-txt h1 .trazo path{animation:none;stroke-dashoffset:0}}
 
 /* aviso cookies */
@@ -834,7 +832,7 @@ body.en-portada .fab-wa::before,body.en-portada .fab-wa::after{animation:none}
 
   <div class="hero-txt">
     <span class="kicker">Profesor de salsa y bachata · Santiago</span>
-    <h1 id="hero-titulo">Esta noche aprendes a <span class="brocha">bailar de verdad<svg class="trazo" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="trazo-grad" x1="0" x2="1"><stop offset="0" stop-color="#d7261e"/><stop offset=".55" stop-color="#f26a1b"/><stop offset="1" stop-color="#ffc93c"/></linearGradient></defs><path class="t1" pathLength="1" d="M4 15c22-4 48-8 82-9.5 38-1.8 70 .6 104 1.6 34 1 66 .4 104-4.6"/><path class="t2" pathLength="1" d="M14 19c30-4.5 64-7.4 100-7.8 36-.4 66 2.2 102 1.4 26-.6 50-2.8 72-6.2"/></svg></span></h1>
+    <h1 id="hero-titulo">Esta noche aprendes a <span class="brocha">bailar de verdad<svg class="trazo" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="trazo-grad" x1="0" x2="1"><stop offset="0" stop-color="#d7261e"/><stop offset=".55" stop-color="#f26a1b"/><stop offset="1" stop-color="#ffc93c"/></linearGradient></defs><path class="t1" pathLength="1" d="M4 15c22-4 48-8 82-9.5 38-1.8 70 .6 104 1.6 34 1 66 .4 104-4.6"/></svg></span></h1>
     <p>Salsa en línea, salsa cubana y bachata con Rubén Santos. Técnica, estilo y conexión, en la pista de Bellavista, en Maipú, en tu casa u online.</p>
     <div class="hero-acc">
       <a href="#contacto" class="btn" data-ev="hero-cta">Quiero mi primera clase</a>
