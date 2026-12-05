@@ -1101,7 +1101,7 @@ body.en-portada .fab-wa::before,body.en-portada .fab-wa::after{animation:none}
 <a class="fab fab-wa" id="fab-wa" href="#contacto" target="_blank" rel="noopener" aria-label="Escribir a Rubén por WhatsApp" hidden><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-2.6-1.6 9.6 9.6 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c.8.3 1.4.5 1.8.6a4.4 4.4 0 0 0 2 .1 3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4Z"/></svg></a>
 
 <!-- Reproductor flotante -->
-<div class="player oculto" id="player" role="region" aria-label="Reproductor de música">
+<div class="player oculto" id="player" hidden role="region" aria-label="Reproductor de música">
   <button class="pl-btn prev" type="button" id="pl-prev" aria-label="Tema anterior"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg></button>
   <button class="pl-btn play" type="button" id="pl-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="pl-ico"><path d="M8 5v14l11-7z"/></svg></button>
   <button class="pl-btn" type="button" id="pl-next" aria-label="Tema siguiente"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg></button>
@@ -1373,6 +1373,8 @@ const CONFIG = {
   // Música propia sin anuncios: archivos MP3 subidos al sitio (por ejemplo en audio/). Suenan antes que el ritmo en vivo.
   // Usa solo música con licencia libre (por ejemplo Pixabay Music) o con permiso del autor.
   // Ejemplo: { titulo: 'Salsa del barrio', artista: 'Autor', src: 'audio/salsa-del-barrio.mp3' }
+  // Música de la web: false = sin pantalla de entrada ni reproductor (pausado hasta tener las canciones). Cambiar a true para activarla.
+  musica: false,
   musicaMP3: [],
   // Pareja del hero: deja vacío para usar la ilustración animada. Acepta video (webm/mp4 con fondo transparente u oscuro) o imagen (png/gif/webp).
   // parejaAnimacion: 'salsa' (vaivén + rebote al ritmo), 'suave' (solo vaivén) o '' (quieta).
@@ -1631,7 +1633,7 @@ const Player = (() => {
     vol.oninput = () => { Groove.vol(+vol.value); store.set('rs-vol', vol.value); };
     pintar(); vis();
   }
-  return { init, tocar, parar, mostrar(){ el.classList.remove('oculto'); }, get sonando(){ return sonando; } };
+  return { init, tocar, parar, mostrar(){ if (!CONFIG.musica) return; el.hidden = false; el.classList.remove('oculto'); }, get sonando(){ return sonando; } };
 })();
 let tiempoPista = .158;
 
@@ -1712,7 +1714,7 @@ function initPuerta(){
     setTimeout(() => { p.hidden = true; }, 950);
   };
   const movil = matchMedia('(max-width:760px)').matches;
-  if (movil){ p.hidden = true; return; } // En el celular no hay música: se entra directo
+  if (movil || !CONFIG.musica){ p.hidden = true; return; } // Sin música (celular o música desactivada): se entra directo, sin reproductor
   if (visto || location.hash.length > 1){ p.hidden = true; Player.mostrar(); return; }
   document.body.classList.add('sin-scroll');
   $$('[data-entrar]', p).forEach(b => b.onclick = () => entrar(b.dataset.entrar === 'musica'));
