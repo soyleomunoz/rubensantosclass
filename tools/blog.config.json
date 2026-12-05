@@ -1,5 +1,5 @@
 {
-  "site": "https://soyleomunoz.github.io/rubensantosclass",
+  "site": "https://rubensantos.cl",
   "nombre": "Rubén Santos · Profesor de salsa y bachata",
   "lang": "es-CL",
   "favicon": "favicon.png",
@@ -7,7 +7,7 @@
   "autor": {
     "@type": "Person",
     "name": "Rubén Santos",
-    "url": "https://soyleomunoz.github.io/rubensantosclass/"
+    "url": "https://rubensantos.cl/"
   },
   "ancla_blog": "#blog",
   "logo_html": "Rubén&nbsp;<span style=\"color:#f26a1b\">Santos</span>",

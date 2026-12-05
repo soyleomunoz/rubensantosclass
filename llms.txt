@@ -10,15 +10,15 @@
 
 ## Páginas principales
 
-- [Inicio](https://soyleomunoz.github.io/rubensantosclass/): clases, locales, reels de clases, próximos eventos, blog, preguntas frecuentes y contacto
+- [Inicio](https://rubensantos.cl/): clases, locales, reels de clases, próximos eventos, blog, preguntas frecuentes y contacto
 
 ## La Pista · Blog de historia y leyendas de la salsa y la bachata
 
-- [Salsa casino: el baile cubano que se baila en círculo y en rueda](https://soyleomunoz.github.io/rubensantosclass/blog/salsa-cubana-casino-rueda.html): Qué es la salsa cubana o casino, de dónde viene su nombre, cómo funciona la rueda de casino y en qué se diferencia de la salsa en línea.
-- [Salsa en línea: On1, On2 y por qué se baila sobre una línea](https://soyleomunoz.github.io/rubensantosclass/blog/salsa-en-linea-on1-on2.html): Te explico qué es la salsa en línea, la diferencia entre bailar en 1 y en 2, y cómo se formaron los estilos de Los Ángeles y Nueva York.
-- [¿De dónde viene la salsa? Del son cubano a las calles de Nueva York](https://soyleomunoz.github.io/rubensantosclass/blog/origen-de-la-salsa-del-son-a-nueva-york.html): Un viaje corto por la historia de la salsa: el son cubano, el mambo, los músicos latinos de Nueva York y el sello Fania.
-- [Bachata: de la música de amargue al fenómeno mundial](https://soyleomunoz.github.io/rubensantosclass/blog/historia-de-la-bachata.html): La historia de la bachata dominicana: sus primeros discos, su época marginada, el salto de los noventa y los estilos de baile que existen hoy.
-- [Celia Cruz: la reina que gritó ¡Azúcar!](https://soyleomunoz.github.io/rubensantosclass/blog/celia-cruz-biografia.html): Biografía de Celia Cruz, la Reina de la Salsa: de La Habana a la Sonora Matancera, su exilio, la Fania y los éxitos que se siguen bailando.
-- [Héctor Lavoe: el cantante de los cantantes](https://soyleomunoz.github.io/rubensantosclass/blog/hector-lavoe-biografia.html): La vida de Héctor Lavoe, el puertorriqueño que llegó a Nueva York con 17 años, formó dupla con Willie Colón y dejó clásicos como “El Cantante”.
-- [Juan Luis Guerra: el poeta que llevó la bachata al mundo](https://soyleomunoz.github.io/rubensantosclass/blog/juan-luis-guerra-biografia.html): Biografía de Juan Luis Guerra: su formación en Berklee, el grupo 4.40, “Ojalá que llueva café” y el disco Bachata Rosa.
-- [Tito Puente: el rey del timbal](https://soyleomunoz.github.io/rubensantosclass/blog/tito-puente-biografia.html): Quién fue Tito Puente, el percusionista neoyorquino de raíz puertorriqueña que reinó en la era del mambo y compuso “Oye cómo va”.
+- [Salsa casino: el baile cubano que se baila en círculo y en rueda](https://rubensantos.cl/blog/salsa-cubana-casino-rueda.html): Qué es la salsa cubana o casino, de dónde viene su nombre, cómo funciona la rueda de casino y en qué se diferencia de la salsa en línea.
+- [Salsa en línea: On1, On2 y por qué se baila sobre una línea](https://rubensantos.cl/blog/salsa-en-linea-on1-on2.html): Te explico qué es la salsa en línea, la diferencia entre bailar en 1 y en 2, y cómo se formaron los estilos de Los Ángeles y Nueva York.
+- [¿De dónde viene la salsa? Del son cubano a las calles de Nueva York](https://rubensantos.cl/blog/origen-de-la-salsa-del-son-a-nueva-york.html): Un viaje corto por la historia de la salsa: el son cubano, el mambo, los músicos latinos de Nueva York y el sello Fania.
+- [Bachata: de la música de amargue al fenómeno mundial](https://rubensantos.cl/blog/historia-de-la-bachata.html): La historia de la bachata dominicana: sus primeros discos, su época marginada, el salto de los noventa y los estilos de baile que existen hoy.
+- [Celia Cruz: la reina que gritó ¡Azúcar!](https://rubensantos.cl/blog/celia-cruz-biografia.html): Biografía de Celia Cruz, la Reina de la Salsa: de La Habana a la Sonora Matancera, su exilio, la Fania y los éxitos que se siguen bailando.
+- [Héctor Lavoe: el cantante de los cantantes](https://rubensantos.cl/blog/hector-lavoe-biografia.html): La vida de Héctor Lavoe, el puertorriqueño que llegó a Nueva York con 17 años, formó dupla con Willie Colón y dejó clásicos como “El Cantante”.
+- [Juan Luis Guerra: el poeta que llevó la bachata al mundo](https://rubensantos.cl/blog/juan-luis-guerra-biografia.html): Biografía de Juan Luis Guerra: su formación en Berklee, el grupo 4.40, “Ojalá que llueva café” y el disco Bachata Rosa.
+- [Tito Puente: el rey del timbal](https://rubensantos.cl/blog/tito-puente-biografia.html): Quién fue Tito Puente, el percusionista neoyorquino de raíz puertorriqueña que reinó en la era del mambo y compuso “Oye cómo va”.
