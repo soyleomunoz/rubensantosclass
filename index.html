@@ -533,6 +533,9 @@ dialog.modal::backdrop{background:rgba(5,2,2,.82);backdrop-filter:blur(6px)}
 .art blockquote{margin:1.2em 0;padding:14px 20px;border-left:4px solid var(--naranja);background:rgba(242,106,27,.08);border-radius:0 12px 12px 0;font-style:italic}
 .art .cta-art{margin-top:28px;padding:22px;border-radius:16px;background:linear-gradient(135deg,rgba(215,38,30,.25),rgba(249,160,27,.12));border:1px solid var(--borde)}
 .art .cta-art p{margin-bottom:12px}
+/* Publicidad de GestixPro al final de cada entrada del blog (modal), igual que en KenpoChile.cl.
+   La página estática de cada entrada la agrega tools/blog_estatico.py (clave "anuncio_html" de blog.config.json). */
+@font-face{font-family:'Syne';font-weight:800;font-display:swap;src:url(/assets/fonts/syne-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'DM Sans';font-weight:500;font-display:swap;src:url(/assets/fonts/dm-sans-latin-500-normal.woff2) format('woff2')}#art-cuerpo .gx-ad{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:10px 14px;margin:1.6rem 0 .4rem;padding:15px 16px 10px;border:1px solid rgba(0,194,224,.5);border-radius:14px;background:linear-gradient(rgba(0,194,224,.07),rgba(0,194,224,.07)),#0b1b2c;animation:gx-pulso 3.2s ease-in-out infinite}#art-cuerpo .gx-ad::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(0,194,224,.22) 50%,transparent 65%);background-size:250% 100%;animation:gx-brillo 5.2s ease-in-out infinite}#art-cuerpo .gx-ad .gx-logo{display:inline-flex;flex-direction:column;align-items:flex-end;font-family:'Syne',system-ui,sans-serif;font-weight:800;font-size:1.25rem;line-height:1.05;letter-spacing:-.02em;color:#fff;white-space:nowrap}#art-cuerpo .gx-ad .gx-logo b{font-weight:800;color:#00c2e0}#art-cuerpo .gx-ad .gx-logo small{display:block;margin-right:-.22em;margin-top:3px;font-family:'DM Sans',system-ui,sans-serif;font-size:.42em;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#7a8eab}#art-cuerpo .gx-ad .gx-pub{position:absolute;top:3px;left:16px;font-family:'DM Sans',system-ui,sans-serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(231,236,245,.4)}#art-cuerpo .gx-ad a.gx-btn{flex:none;font-family:'DM Sans',system-ui,sans-serif;font-size:.74rem;font-weight:600;line-height:1.4;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#0a4bda,#1e6fff);color:#fff;text-decoration:none;white-space:nowrap;border:0}#art-cuerpo .gx-ad .gx-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}#art-cuerpo .gx-ad a.gx-btn.gx-btn-web{background:transparent;border:1px solid rgba(0,194,224,.6);color:#7fe3f2}#art-cuerpo .gx-ad a.gx-btn:hover{filter:brightness(1.12)}@keyframes gx-pulso{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 18px -2px rgba(0,194,224,.22)}}@keyframes gx-brillo{0%{background-position:120% 0}30.7%{background-position:-20% 0}30.8%{background-position:-20% 0}100%{background-position:120% 0}}@media (prefers-reduced-motion:reduce){.gx-ad,.gx-ad::after{animation:none}}@media (max-width:420px){#art-cuerpo .gx-ad .gx-logo{font-size:1.05rem}#art-cuerpo .gx-ad{padding:10px 12px}}
 body.sin-scroll{overflow:hidden}
 /* política */
 .pol .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
@@ -1891,13 +1894,15 @@ function initBlog(){
   g.innerHTML = arts.map((a, i) => `<article class="blog-card rv d${i % 4}" data-cat="${esc(a.cat)}">
     <a class="cover" href="blog/${a.slug}.html" data-art="${a.slug}" tabindex="-1" aria-hidden="true"><img src="${a.cover}" width="1200" height="630" alt="" loading="lazy"></a>
     <div class="info"><span class="cat">${esc(a.cat)}</span><h3><a href="blog/${a.slug}.html" data-art="${a.slug}">${esc(a.title)}</a></h3><p>${esc(a.resumen)}</p><a class="ver-mas" href="blog/${a.slug}.html" data-art="${a.slug}" aria-label="Ver más: ${esc(a.title)}">Ver más <span aria-hidden="true">→</span></a></div></article>`).join('');
+  /* Publicidad de GestixPro al final de cada entrada (después del llamado a tomar clases) */
+  const GX_ANUNCIO = "<aside class=\"gx-ad\" aria-label=\"Publicidad de GestixPro\"><span class=\"gx-pub\">Publicidad</span><span class=\"gx-logo\"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span><span class=\"gx-btns\"><a class=\"gx-btn gx-btn-web\" href=\"https://gestixpro.cl\" target=\"_blank\" rel=\"noopener sponsored\">Visitar web</a><a class=\"gx-btn\" href=\"https://wa.me/56975233425?text=Hola%20GestixPro%2C%20vengo%20desde%20rubensantos.cl.%20Quiero%20cotizar%20una%20p%C3%A1gina%20web.\" target=\"_blank\" rel=\"noopener sponsored\">Escribir por WhatsApp</a></span></aside>";
   const modal = $('#modal-art');
   function abrir(slug, origen){
     const a = arts.find(x => x.slug === slug); if (!a) return;
     $('#art-cat').textContent = a.cat;
     $('#art-cuerpo').innerHTML = `<img class="portada" src="${a.cover}" width="1200" height="630" alt="${esc(a.title)}"><div class="art"><h2 id="art-titulo">${esc(a.title)}</h2>
       <p class="meta">Por Rubén Santos</p>${a.html}
-      <div class="cta-art"><p><strong>¿Te dieron ganas de bailar?</strong> La teoría está buena, pero en la pista se aprende de verdad. Reserva tu clase con Rubén.</p><a class="btn btn-sm" href="#contacto" data-cerrar-ir>Quiero mi clase</a></div></div>`;
+      <div class="cta-art"><p><strong>¿Te dieron ganas de bailar?</strong> La teoría está buena, pero en la pista se aprende de verdad. Reserva tu clase con Rubén.</p><a class="btn btn-sm" href="#contacto" data-cerrar-ir>Quiero mi clase</a></div>${GX_ANUNCIO}</div>`;
     window.gxArticuloActual = { url: 'blog/' + a.slug + '.html', titulo: a.title };
     abrirModal(modal, origen);
     history.replaceState(null, '', '#articulo-' + a.slug);
@@ -1964,7 +1969,7 @@ function initContacto(){
     const sec = a.closest('section[id]'); return sec ? (ORIGEN_WA[sec.id] || 'web') : 'web';
   };
   if (wa) document.addEventListener('click', e => {
-    const a = e.target.closest('a[href*="wa.me/"]'); if (!a) return;
+    const a = e.target.closest('a[href*="wa.me/"]'); if (!a || a.closest('.gx-ad')) return;
     a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(textoWA(origenDe(a)));
   }, true);
   if (wa){ fab.hidden = false; fab.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(textoWA('botón flotante de WhatsApp')); fab.addEventListener('click', () => evento('Contact', true)); $('#f-enviar').textContent = 'Enviar por WhatsApp'; }
